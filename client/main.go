@@ -15,8 +15,10 @@ import (
 
 	"github.com/hyperledger/fabric-gateway/pkg/client"
 	"github.com/hyperledger/fabric-gateway/pkg/identity"
+	"github.com/hyperledger/fabric-protos-go-apiv2/peer"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
+	"google.golang.org/protobuf/proto"
 )
 
 type enrollment struct {
@@ -85,11 +87,31 @@ type action struct {
 var actions = map[string]action{
 	"register":  {"RegisterEvidence", "ID CASE_REF DEVICE_REF IMAGE_FILE ACQUIRED_AT_UTC", 5, 3, false},
 	"sign-step": {"SignChecklistStep", "ID STEP RESULT", 3, -1, false},
-	"approve":   {"ApproveChecklist", "ID CHECKLIST_FILE", 2, 1, false},
+	"finalize":  {"FinalizeChecklist", "ID CHECKLIST_FILE", 2, -1, false},
+	"approve":   {"ApproveChecklist", "ID CHECKLIST_FILE", 2, -1, false},
 	"propose":   {"ProposeTransfer", "ID", 1, -1, false},
 	"accept":    {"AcceptTransfer", "ID RECEIVED_IMAGE_FILE", 2, 1, false},
 	"read":      {"GetEvidence", "ID", 1, -1, true},
 	"history":   {"GetHistory", "ID", 1, -1, true},
+	"status":    {"GetTransactionByID", "TX_ID", 1, -1, true},
+}
+
+func readCommit(network *client.Network, channel, id string) error {
+	if _, err := hex.DecodeString(id); len(id) != sha256.Size*2 || err != nil {
+		return errors.New("expected a Fabric transaction ID")
+	}
+	value, err := network.GetContract("qscc").EvaluateTransaction("GetTransactionByID", channel, id)
+	if err != nil {
+		return fmt.Errorf("could not confirm transaction %s on this peer: %w", id, err)
+	}
+	var processed peer.ProcessedTransaction
+	if err := proto.Unmarshal(value, &processed); err != nil {
+		return err
+	}
+	return json.NewEncoder(os.Stdout).Encode(map[string]string{
+		"transactionId": id,
+		"status":        peer.TxValidationCode(processed.ValidationCode).String(),
+	})
 }
 
 func run() error {
@@ -102,7 +124,7 @@ func run() error {
 		return errors.New("use -network and -role with an enrolled demonstration identity")
 	}
 	if flag.NArg() == 0 {
-		return errors.New("specify register, sign-step, approve, propose, accept, read, or history")
+		return errors.New("specify register, sign-step, finalize, approve, propose, accept, read, history, or status")
 	}
 	task, recognized := actions[flag.Arg(0)]
 	if !recognized {
@@ -145,7 +167,30 @@ func run() error {
 		return err
 	}
 	defer gateway.Close()
-	contract := gateway.GetNetwork(*channel).GetContract("evidence")
+	ledger := gateway.GetNetwork(*channel)
+	if flag.Arg(0) == "status" {
+		return readCommit(ledger, *channel, params[0])
+	}
+	contract := ledger.GetContract("evidence")
+	if flag.Arg(0) == "finalize" || flag.Arg(0) == "approve" {
+		state, err := contract.EvaluateTransaction("GetEvidence", params[0])
+		if err != nil {
+			return err
+		}
+		document, err := os.ReadFile(params[1])
+		if err != nil {
+			return err
+		}
+		version, hash, err := verifiedManifest(state, document)
+		if err != nil {
+			return err
+		}
+		if flag.Arg(0) == "finalize" {
+			params = []string{params[0], version, hash}
+		} else {
+			params = []string{params[0], hash}
+		}
+	}
 	if task.query {
 		value, err := contract.EvaluateTransaction(task.transaction, params...)
 		if err != nil {
@@ -155,13 +200,21 @@ func run() error {
 		return err
 	}
 	start := time.Now()
-	_, commit, err := contract.SubmitAsync(task.transaction, client.WithArguments(params...))
+	proposal, err := contract.NewProposal(task.transaction, client.WithArguments(params...))
 	if err != nil {
 		return err
 	}
+	transaction, err := proposal.Endorse()
+	if err != nil {
+		return fmt.Errorf("transaction %s was not endorsed: %w", proposal.TransactionID(), err)
+	}
+	commit, err := transaction.Submit()
+	if err != nil {
+		return fmt.Errorf("submission outcome for transaction %s is unknown; check status before retrying: %w", transaction.TransactionID(), err)
+	}
 	status, err := commit.Status()
 	if err != nil {
-		return err
+		return fmt.Errorf("commit outcome for transaction %s is unknown; check status before retrying: %w", commit.TransactionID(), err)
 	}
 	if !status.Successful {
 		return fmt.Errorf("transaction %s committed with validation code %s", status.TransactionID, status.Code)

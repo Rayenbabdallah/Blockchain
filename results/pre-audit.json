@@ -1,0 +1,1425 @@
+{
+  "channel": "custody-before",
+  "summary": {
+    "successfulHandoffs": 5,
+    "handoffsAttempted": 5,
+    "correctRejections": 15,
+    "rejectionChecks": 15,
+    "completeConsistentHistories": 5,
+    "timedTransactions": 40,
+    "medianCommitMs": 2092.461,
+    "p95CommitMs": 2430.95
+  },
+  "cases": [
+    {
+      "evidenceId": "EVIDENCE-001",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "transactions": [
+        {
+          "action": "register",
+          "block": 4,
+          "commitMs": 2225.299,
+          "status": "VALID",
+          "transactionId": "2040870b0e03bcf399ed82e10abc4fcb4e6e527c1bc27c600f6bba5c2c7d2344"
+        },
+        {
+          "action": "sign-step",
+          "block": 5,
+          "commitMs": 2050.325,
+          "status": "VALID",
+          "transactionId": "8ffd364ef483eea43552b94c8118654ee3c05ee8dfb50e851520e0720e330cf1"
+        },
+        {
+          "action": "sign-step",
+          "block": 6,
+          "commitMs": 2062.093,
+          "status": "VALID",
+          "transactionId": "b20b0dfabb399971843dd9082b3ded4d2107272f7ae17c33f70f34e85344b01a"
+        },
+        {
+          "action": "sign-step",
+          "block": 7,
+          "commitMs": 2257.006,
+          "status": "VALID",
+          "transactionId": "6913beea5d14eb4dbe9e55d219b2cb02cafe89e5d63d021625c00fe8f13f3047"
+        },
+        {
+          "action": "sign-step",
+          "block": 8,
+          "commitMs": 2058.449,
+          "status": "VALID",
+          "transactionId": "ed044aca806166a8e7ad7fab999eb5ab1553701c0ebe63d1398383e6d6515d13"
+        },
+        {
+          "action": "approve",
+          "block": 9,
+          "commitMs": 2050.614,
+          "status": "VALID",
+          "transactionId": "dea7e6aa4ae4c85b32e232adf5b4886d98dbe2c2ef2185384141353f358f93fc"
+        },
+        {
+          "action": "propose",
+          "block": 10,
+          "commitMs": 2322.264,
+          "status": "VALID",
+          "transactionId": "ad373eb0505bf898908dc553094f7945cc5e5c7ff15501f6b35b0d358670a561"
+        },
+        {
+          "action": "accept",
+          "block": 11,
+          "commitMs": 2100.379,
+          "status": "VALID",
+          "transactionId": "47d7b1d620c50c692134e9f293bc6a0369c3c6cb40434e94becd24b2c741c3e8"
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-001",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:54.1115353Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:56.1846568Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:58.2706362Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:00.5538011Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "status": "pending",
+        "eventCount": 7
+      },
+      "final": {
+        "id": "EVIDENCE-001",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:54.1115353Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:56.1846568Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:22:58.2706362Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:00.5538011Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "status": "accepted",
+        "eventCount": 8
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "2040870b0e03bcf399ed82e10abc4fcb4e6e527c1bc27c600f6bba5c2c7d2344",
+          "recordedAt": "2026-12-03T19:22:51.7740997Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "8ffd364ef483eea43552b94c8118654ee3c05ee8dfb50e851520e0720e330cf1",
+          "recordedAt": "2026-12-03T19:22:54.1115353Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "b20b0dfabb399971843dd9082b3ded4d2107272f7ae17c33f70f34e85344b01a",
+          "recordedAt": "2026-12-03T19:22:56.1846568Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "6913beea5d14eb4dbe9e55d219b2cb02cafe89e5d63d021625c00fe8f13f3047",
+          "recordedAt": "2026-12-03T19:22:58.2706362Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "ed044aca806166a8e7ad7fab999eb5ab1553701c0ebe63d1398383e6d6515d13",
+          "recordedAt": "2026-12-03T19:23:00.5538011Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-approved",
+          "transaction": "dea7e6aa4ae4c85b32e232adf5b4886d98dbe2c2ef2185384141353f358f93fc",
+          "recordedAt": "2026-12-03T19:23:02.6354424Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c"
+        },
+        {
+          "sequence": 7,
+          "kind": "transfer-proposed",
+          "transaction": "ad373eb0505bf898908dc553094f7945cc5e5c7ff15501f6b35b0d358670a561",
+          "recordedAt": "2026-12-03T19:23:04.7154605Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-accepted",
+          "transaction": "47d7b1d620c50c692134e9f293bc6a0369c3c6cb40434e94becd24b2c741c3e8",
+          "recordedAt": "2026-12-03T19:23:07.1655301Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "identity": "User1@org2.example.com",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-002",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "transactions": [
+        {
+          "action": "register",
+          "block": 12,
+          "commitMs": 2087.153,
+          "status": "VALID",
+          "transactionId": "830988f5d0b625955285cd804974a298b1b620871cfd268ee300a21c9a7330ed"
+        },
+        {
+          "action": "sign-step",
+          "block": 13,
+          "commitMs": 2068.706,
+          "status": "VALID",
+          "transactionId": "2ab8b7046b384f5406676aaf18de59bfced9c0e44526c7a645fea3319cb47a95"
+        },
+        {
+          "action": "sign-step",
+          "block": 14,
+          "commitMs": 2098.522,
+          "status": "VALID",
+          "transactionId": "5a39d68d12c0284ce8de69eba2b9679e23d6c63ac2e2b8703fbc15ab20e4eddc"
+        },
+        {
+          "action": "sign-step",
+          "block": 15,
+          "commitMs": 2064.954,
+          "status": "VALID",
+          "transactionId": "fe9f8cbc5a7106fd220e7b99f21c5d960dc00addd167babfcc3f4e559dce2a64"
+        },
+        {
+          "action": "sign-step",
+          "block": 16,
+          "commitMs": 2735.849,
+          "status": "VALID",
+          "transactionId": "e9cd678596dd4ca06216c86c944758547f0417d7ffd50e0acdeaa6eb86bbf19a"
+        },
+        {
+          "action": "approve",
+          "block": 17,
+          "commitMs": 2107.105,
+          "status": "VALID",
+          "transactionId": "e754b65ea476f98b4a8547c89802855b2113f7b2f9e9dd0b9f53c38fea3c4ed8"
+        },
+        {
+          "action": "propose",
+          "block": 18,
+          "commitMs": 2107.663,
+          "status": "VALID",
+          "transactionId": "9ec23c83142bdcabc014263f8738a26d44c0e139f990650bc31c343e2a48fc9d"
+        },
+        {
+          "action": "accept",
+          "block": 19,
+          "commitMs": 2099.639,
+          "status": "VALID",
+          "transactionId": "d7870d0106b17cd45b9b715844873c18949f2a4257e7fdc30ad7e97ebe3c16b2"
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-002",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:12.6233926Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:14.7142992Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:16.8397951Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:18.934384Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "status": "pending",
+        "eventCount": 7
+      },
+      "final": {
+        "id": "EVIDENCE-002",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:12.6233926Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:14.7142992Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:16.8397951Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:18.934384Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "status": "accepted",
+        "eventCount": 8
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "830988f5d0b625955285cd804974a298b1b620871cfd268ee300a21c9a7330ed",
+          "recordedAt": "2026-12-03T19:23:09.4870381Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "2ab8b7046b384f5406676aaf18de59bfced9c0e44526c7a645fea3319cb47a95",
+          "recordedAt": "2026-12-03T19:23:12.6233926Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "5a39d68d12c0284ce8de69eba2b9679e23d6c63ac2e2b8703fbc15ab20e4eddc",
+          "recordedAt": "2026-12-03T19:23:14.7142992Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "fe9f8cbc5a7106fd220e7b99f21c5d960dc00addd167babfcc3f4e559dce2a64",
+          "recordedAt": "2026-12-03T19:23:16.8397951Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "e9cd678596dd4ca06216c86c944758547f0417d7ffd50e0acdeaa6eb86bbf19a",
+          "recordedAt": "2026-12-03T19:23:18.934384Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-approved",
+          "transaction": "e754b65ea476f98b4a8547c89802855b2113f7b2f9e9dd0b9f53c38fea3c4ed8",
+          "recordedAt": "2026-12-03T19:23:21.7021502Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c"
+        },
+        {
+          "sequence": 7,
+          "kind": "transfer-proposed",
+          "transaction": "9ec23c83142bdcabc014263f8738a26d44c0e139f990650bc31c343e2a48fc9d",
+          "recordedAt": "2026-12-03T19:23:23.8400729Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-accepted",
+          "transaction": "d7870d0106b17cd45b9b715844873c18949f2a4257e7fdc30ad7e97ebe3c16b2",
+          "recordedAt": "2026-12-03T19:23:26.4358813Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "identity": "User1@org2.example.com",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-003",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "transactions": [
+        {
+          "action": "register",
+          "block": 20,
+          "commitMs": 2097.463,
+          "status": "VALID",
+          "transactionId": "b60a1a2fefe44b620300c2ec7cf157399b54496aaf14497442bc47902e1cd7e4"
+        },
+        {
+          "action": "sign-step",
+          "block": 21,
+          "commitMs": 2104.734,
+          "status": "VALID",
+          "transactionId": "01291cfb8921822ef427a981bfd1c819e137093f088fe0af4ca240c7f50eb1e6"
+        },
+        {
+          "action": "sign-step",
+          "block": 22,
+          "commitMs": 2047.954,
+          "status": "VALID",
+          "transactionId": "a22e7968e8260fa9fc0654f95684470590a265bcf3710c8876c70fa9b758ba22"
+        },
+        {
+          "action": "sign-step",
+          "block": 23,
+          "commitMs": 2093.781,
+          "status": "VALID",
+          "transactionId": "43c01904c4e7b1225087ae9546d9a3e5010b8751a31beec39a8ec94042a04603"
+        },
+        {
+          "action": "sign-step",
+          "block": 24,
+          "commitMs": 2212.749,
+          "status": "VALID",
+          "transactionId": "f3370a59ac1de6054f9a329bfc487e88e66ebbf5f595169c72ab76c1f6f6498d"
+        },
+        {
+          "action": "approve",
+          "block": 25,
+          "commitMs": 2059.032,
+          "status": "VALID",
+          "transactionId": "d09192966956a0d268409985e1860597bc7332dbbe42594f506a77d775f48655"
+        },
+        {
+          "action": "propose",
+          "block": 26,
+          "commitMs": 2098.768,
+          "status": "VALID",
+          "transactionId": "c913bc99e36da77c1fe4634a44fe8150d4541949c88c9f442ae3a7826ace6384"
+        },
+        {
+          "action": "accept",
+          "block": 27,
+          "commitMs": 2054.763,
+          "status": "VALID",
+          "transactionId": "1f94f12e471b132025dad934c6a110bb597828b3adfb54f812f94248d1be3f10"
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-003",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:31.4727163Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:33.6003934Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:35.669915Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:37.786289Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "status": "pending",
+        "eventCount": 7
+      },
+      "final": {
+        "id": "EVIDENCE-003",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:31.4727163Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:33.6003934Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:35.669915Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:37.786289Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "status": "accepted",
+        "eventCount": 8
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "b60a1a2fefe44b620300c2ec7cf157399b54496aaf14497442bc47902e1cd7e4",
+          "recordedAt": "2026-12-03T19:23:28.7404228Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "01291cfb8921822ef427a981bfd1c819e137093f088fe0af4ca240c7f50eb1e6",
+          "recordedAt": "2026-12-03T19:23:31.4727163Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "a22e7968e8260fa9fc0654f95684470590a265bcf3710c8876c70fa9b758ba22",
+          "recordedAt": "2026-12-03T19:23:33.6003934Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "43c01904c4e7b1225087ae9546d9a3e5010b8751a31beec39a8ec94042a04603",
+          "recordedAt": "2026-12-03T19:23:35.669915Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "f3370a59ac1de6054f9a329bfc487e88e66ebbf5f595169c72ab76c1f6f6498d",
+          "recordedAt": "2026-12-03T19:23:37.786289Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-approved",
+          "transaction": "d09192966956a0d268409985e1860597bc7332dbbe42594f506a77d775f48655",
+          "recordedAt": "2026-12-03T19:23:40.0249701Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c"
+        },
+        {
+          "sequence": 7,
+          "kind": "transfer-proposed",
+          "transaction": "c913bc99e36da77c1fe4634a44fe8150d4541949c88c9f442ae3a7826ace6384",
+          "recordedAt": "2026-12-03T19:23:42.1105929Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-accepted",
+          "transaction": "1f94f12e471b132025dad934c6a110bb597828b3adfb54f812f94248d1be3f10",
+          "recordedAt": "2026-12-03T19:23:44.4015889Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "identity": "User1@org2.example.com",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-004",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "transactions": [
+        {
+          "action": "register",
+          "block": 28,
+          "commitMs": 2091.14,
+          "status": "VALID",
+          "transactionId": "3e7ebca4589bd959cdfe8387f73ea9ea056c6fa9d6761e0a8d8918ea2d50fd6c"
+        },
+        {
+          "action": "sign-step",
+          "block": 29,
+          "commitMs": 2196.896,
+          "status": "VALID",
+          "transactionId": "175c54234390b6c6517987c4a4d675747c3fd35f1363f5b33d8bdb4f2a79260d"
+        },
+        {
+          "action": "sign-step",
+          "block": 30,
+          "commitMs": 2098.089,
+          "status": "VALID",
+          "transactionId": "418ddb7d0c46369a592133b0f4f31e654179a8af6491c336bdfa58e1f14c1327"
+        },
+        {
+          "action": "sign-step",
+          "block": 31,
+          "commitMs": 2088.335,
+          "status": "VALID",
+          "transactionId": "09b1e972e0cc5889aeff1a3715c8ec6f0b29483e2156671d0312af13455cdc0c"
+        },
+        {
+          "action": "sign-step",
+          "block": 32,
+          "commitMs": 2132.532,
+          "status": "VALID",
+          "transactionId": "3783050b3ae6e06e69dc5be9ef4964108bfcb80d948ec340eb24bb87cc495bd0"
+        },
+        {
+          "action": "approve",
+          "block": 33,
+          "commitMs": 2079.946,
+          "status": "VALID",
+          "transactionId": "60de4b40e0c1b88df9d05d9cfb7da83c17ac486e62b51e93fe708f9169060b7d"
+        },
+        {
+          "action": "propose",
+          "block": 34,
+          "commitMs": 2089.77,
+          "status": "VALID",
+          "transactionId": "679f317bda1d5630d57129270291617ee03e0bc7ca067182f4a62be8901ccf03"
+        },
+        {
+          "action": "accept",
+          "block": 35,
+          "commitMs": 2056.769,
+          "status": "VALID",
+          "transactionId": "576f5f7e52c76d795b9edd6bc5396122822943719a5a6e94d7788c80cb8a7438"
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-004",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:48.875076Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:51.0950639Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:53.2158916Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:55.3363134Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "status": "pending",
+        "eventCount": 7
+      },
+      "final": {
+        "id": "EVIDENCE-004",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:48.875076Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:51.0950639Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:53.2158916Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:23:55.3363134Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "status": "accepted",
+        "eventCount": 8
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "3e7ebca4589bd959cdfe8387f73ea9ea056c6fa9d6761e0a8d8918ea2d50fd6c",
+          "recordedAt": "2026-12-03T19:23:46.6756679Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "175c54234390b6c6517987c4a4d675747c3fd35f1363f5b33d8bdb4f2a79260d",
+          "recordedAt": "2026-12-03T19:23:48.875076Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "418ddb7d0c46369a592133b0f4f31e654179a8af6491c336bdfa58e1f14c1327",
+          "recordedAt": "2026-12-03T19:23:51.0950639Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "09b1e972e0cc5889aeff1a3715c8ec6f0b29483e2156671d0312af13455cdc0c",
+          "recordedAt": "2026-12-03T19:23:53.2158916Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "3783050b3ae6e06e69dc5be9ef4964108bfcb80d948ec340eb24bb87cc495bd0",
+          "recordedAt": "2026-12-03T19:23:55.3363134Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-approved",
+          "transaction": "60de4b40e0c1b88df9d05d9cfb7da83c17ac486e62b51e93fe708f9169060b7d",
+          "recordedAt": "2026-12-03T19:23:57.4963015Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c"
+        },
+        {
+          "sequence": 7,
+          "kind": "transfer-proposed",
+          "transaction": "679f317bda1d5630d57129270291617ee03e0bc7ca067182f4a62be8901ccf03",
+          "recordedAt": "2026-12-03T19:23:59.6137808Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-accepted",
+          "transaction": "576f5f7e52c76d795b9edd6bc5396122822943719a5a6e94d7788c80cb8a7438",
+          "recordedAt": "2026-12-03T19:24:01.9792439Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "identity": "User1@org2.example.com",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-005",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "transactions": [
+        {
+          "action": "register",
+          "block": 36,
+          "commitMs": 2058.619,
+          "status": "VALID",
+          "transactionId": "e248dd4c770a1bdd9c3cb0261682c698d028d3e57f09f5e7838c54d1540af074"
+        },
+        {
+          "action": "sign-step",
+          "block": 37,
+          "commitMs": 2053.051,
+          "status": "VALID",
+          "transactionId": "463974f5227d1ef10e34b25f4a8e55b3acdfc4d21dc840a3ec027d26588f24ed"
+        },
+        {
+          "action": "sign-step",
+          "block": 38,
+          "commitMs": 6755.248,
+          "status": "VALID",
+          "transactionId": "e031f5d3b43da0027364d87039e2cb6127b799d6cfa163f81784519eb3c2c260"
+        },
+        {
+          "action": "sign-step",
+          "block": 39,
+          "commitMs": 2052.982,
+          "status": "VALID",
+          "transactionId": "631f5761f8decf1ef13eb42fe111b86599bbe20c61c8a72194b0c400b816b1f1"
+        },
+        {
+          "action": "sign-step",
+          "block": 40,
+          "commitMs": 2054.462,
+          "status": "VALID",
+          "transactionId": "a7105c5a84587a7d3bb06776c7c679e667f70f5957bb94635cb70bc31009485d"
+        },
+        {
+          "action": "approve",
+          "block": 41,
+          "commitMs": 2430.95,
+          "status": "VALID",
+          "transactionId": "55a435caea956a625befae52434f633ea3095143c9bdd27e3687dbf6b2a614c1"
+        },
+        {
+          "action": "propose",
+          "block": 42,
+          "commitMs": 2096.916,
+          "status": "VALID",
+          "transactionId": "533c43365893a1a846c167deb88100e25101ca06a2dc994c166f0aad60ad6c73"
+        },
+        {
+          "action": "accept",
+          "block": 43,
+          "commitMs": 2056.194,
+          "status": "VALID",
+          "transactionId": "ffc05207af63fae70bfd369decab82e03ae943ffd0bbbbd1fe04cdc7d64a1186"
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-005",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:06.435946Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:08.5134001Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:15.2951253Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:17.3729151Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "status": "pending",
+        "eventCount": 7
+      },
+      "final": {
+        "id": "EVIDENCE-005",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "identity": "User1@org1.example.com",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:06.435946Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:08.5134001Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:15.2951253Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "identity": "User1@org1.example.com",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-03T19:24:17.3729151Z"
+          }
+        ],
+        "checklistHash": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "status": "accepted",
+        "eventCount": 8
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "e248dd4c770a1bdd9c3cb0261682c698d028d3e57f09f5e7838c54d1540af074",
+          "recordedAt": "2026-12-03T19:24:04.2490804Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "463974f5227d1ef10e34b25f4a8e55b3acdfc4d21dc840a3ec027d26588f24ed",
+          "recordedAt": "2026-12-03T19:24:06.435946Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "e031f5d3b43da0027364d87039e2cb6127b799d6cfa163f81784519eb3c2c260",
+          "recordedAt": "2026-12-03T19:24:08.5134001Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "631f5761f8decf1ef13eb42fe111b86599bbe20c61c8a72194b0c400b816b1f1",
+          "recordedAt": "2026-12-03T19:24:15.2951253Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "a7105c5a84587a7d3bb06776c7c679e667f70f5957bb94635cb70bc31009485d",
+          "recordedAt": "2026-12-03T19:24:17.3729151Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User1@org1.example.com",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-approved",
+          "transaction": "55a435caea956a625befae52434f633ea3095143c9bdd27e3687dbf6b2a614c1",
+          "recordedAt": "2026-12-03T19:24:19.4598699Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "11e2708de98b3e16e7ba6eed9692fbbe22743b1dbef15dd94b7c50602203271c"
+        },
+        {
+          "sequence": 7,
+          "kind": "transfer-proposed",
+          "transaction": "533c43365893a1a846c167deb88100e25101ca06a2dc994c166f0aad60ad6c73",
+          "recordedAt": "2026-12-03T19:24:21.9140647Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "identity": "User2@org1.example.com",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-accepted",
+          "transaction": "ffc05207af63fae70bfd369decab82e03ae943ffd0bbbbd1fe04cdc7d64a1186",
+          "recordedAt": "2026-12-03T19:24:24.2841429Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "identity": "User1@org2.example.com",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    }
+  ]
+}

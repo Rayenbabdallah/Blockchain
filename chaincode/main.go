@@ -23,10 +23,12 @@ const (
 	lead      = "response-lead"
 	examiner  = "lab-examiner"
 
-	collecting = "collecting"
-	approved   = "approved"
-	pending    = "pending"
-	accepted   = "accepted"
+	collecting       = "collecting"
+	reviewing        = "awaiting-review"
+	approved         = "approved"
+	pending          = "pending"
+	accepted         = "accepted"
+	checklistVersion = "1.0"
 )
 
 var evidenceID = regexp.MustCompile(`^[A-Z][A-Z0-9-]{2,39}$`)
@@ -58,6 +60,7 @@ type Evidence struct {
 	Collector        Staff           `json:"collector"`
 	Steps            []ChecklistStep `json:"steps"`
 	ChecklistHash    string          `json:"checklistHash"`
+	ChecklistVersion string          `json:"checklistVersion"`
 	CurrentCustodian string          `json:"currentCustodian"`
 	PendingRecipient string          `json:"pendingRecipient"`
 	Status           string          `json:"status"`
@@ -214,6 +217,13 @@ func (c *CustodyContract) RegisterEvidence(ctx contractapi.TransactionContextInt
 	if err != nil {
 		return fmt.Errorf("acquisition time must be RFC 3339")
 	}
+	proposalTime, err := ctx.GetStub().GetTxTimestamp()
+	if err != nil {
+		return err
+	}
+	if acquired.After(proposalTime.AsTime()) {
+		return fmt.Errorf("acquisition time cannot be after registration proposal time")
+	}
 	record := &Evidence{
 		ID: id, CaseRef: caseRef, SourceDevice: sourceDevice, ImageHash: hash,
 		AcquiredAt: acquired.UTC().Format(time.RFC3339Nano), Collector: actor,
@@ -257,6 +267,31 @@ func (c *CustodyContract) SignChecklistStep(ctx contractapi.TransactionContextIn
 	return saveEvent(ctx, record, actor, "step-signed", step)
 }
 
+func (c *CustodyContract) FinalizeChecklist(ctx contractapi.TransactionContextInterface, id, version, checklistHash string) error {
+	actor, err := requireRole(ctx, responder)
+	if err != nil {
+		return err
+	}
+	record, err := load(ctx, id)
+	if err != nil {
+		return err
+	}
+	if record.Status != collecting || record.Collector != actor || len(record.Steps) != len(requiredSteps) {
+		return fmt.Errorf("the assigned responder must complete all checklist steps before finalizing")
+	}
+	if version != checklistVersion {
+		return fmt.Errorf("unsupported acquisition checklist version")
+	}
+	hash, err := digest(checklistHash)
+	if err != nil {
+		return err
+	}
+	record.ChecklistHash = hash
+	record.ChecklistVersion = version
+	record.Status = reviewing
+	return saveEvent(ctx, record, actor, "checklist-finalized", hash)
+}
+
 func (c *CustodyContract) ApproveChecklist(ctx contractapi.TransactionContextInterface, id, checklistHash string) error {
 	actor, err := requireRole(ctx, lead)
 	if err != nil {
@@ -266,14 +301,16 @@ func (c *CustodyContract) ApproveChecklist(ctx contractapi.TransactionContextInt
 	if err != nil {
 		return err
 	}
-	if record.Status != collecting || len(record.Steps) != len(requiredSteps) {
-		return fmt.Errorf("the acquisition checklist must be complete and awaiting review")
+	if record.Status != reviewing || record.Collector.Identity == actor.Identity {
+		return fmt.Errorf("the acquisition checklist must be complete and finalized for separate review")
 	}
 	hash, err := digest(checklistHash)
 	if err != nil {
 		return err
 	}
-	record.ChecklistHash = hash
+	if hash != record.ChecklistHash {
+		return fmt.Errorf("reviewed checklist hash differs from the responder's finalized hash")
+	}
 	record.Status = approved
 	return saveEvent(ctx, record, actor, "checklist-approved", hash)
 }

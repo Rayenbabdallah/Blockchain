@@ -17,15 +17,19 @@ project's synthetic case.
 Run from this directory:
 
     python scripts/network.py up
-    python scripts/network.py channel --channel custody
-    python scripts/network.py deploy --channel custody --version 1.0
-    python scripts/replay.py --channel custody --runs 5 --output results/demo.json
+    python scripts/network.py channel --channel demo-before
+    python scripts/network.py deploy --channel demo-before --version 1.0 --ref pre-audit
+    python scripts/replay.py --channel demo-before --profile before --runs 5 --output results/demo-before.json
+    python scripts/network.py channel --channel demo-after
+    python scripts/network.py deploy --channel demo-after --version 1.1 --ref post-audit
+    python scripts/replay.py --channel demo-after --profile after --runs 5 --output results/demo-after.json
 
 Use a fresh channel name when repeating the full deployment. For another batch
 on an existing channel, use a new range of evidence IDs, for example
 `--start 101`. The replay records transaction IDs, commit block numbers,
 latencies, expected rejection outcomes, and the custody history seen by both
-organizations.
+organizations. The replay retries transient read-only failures. If a write has
+an unknown outcome, consult the transaction status before submitting it again.
 
 ## Design
 
@@ -43,3 +47,17 @@ organizations.
 The investigating authority remains an optional later recipient in the course
 design. The prototype implements the company-to-lab scenario. Its ordering
 service and test credentials are intentionally limited to classroom deployment.
+
+## Audit and evaluation
+
+- [Independent review reports](audit/independent-reviews.md)
+- [Finding disposition and verification](audit/disposition.md)
+- [Measured pre-audit run](results/pre-audit.json)
+- [Measured post-audit run](results/post-audit.json)
+
+In the audited release, the client checks that the versioned checklist
+manifest matches the recorded evidence, image digest, and signed steps. The
+responder finalizes the document hash and the lead approves those exact
+bytes. The client's status command reconciles a committed transaction by ID.
+The post-audit chaincode is demonstrated on a separate channel so that the
+baseline chain and its transaction history remain available for comparison.

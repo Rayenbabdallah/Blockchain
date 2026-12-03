@@ -101,6 +101,7 @@ def org_home(org):
 
 def peer(org, *args, capture=False):
     return run(*DOCKER, "exec", "-e", "CORE_PEER_MSPCONFIGPATH=/demo-admin",
+               "-e", "FABRIC_LOGGING_SPEC=WARNING",
                f"block-custody-peer0.{org}.example.com", "peer", *args, capture=capture)
 
 
@@ -125,6 +126,11 @@ def up():
             my_config.write_text(data, encoding="utf-8")
             original = my_config
         fabric("cryptogen", "generate", f"--config={original}", f"--output={NETWORK / 'organizations'}")
+    for config_file in (NETWORK / "organizations").glob("**/msp/config.yaml"):
+        current = config_file.read_text(encoding="utf-8")
+        portable = re.sub(r"(\sCertificate:\s+cacerts)\\", r"\1/", current)
+        if portable != current:
+            config_file.write_text(portable, encoding="utf-8")
     compose = NETWORK / "compose"
     config = (compose / "compose-test-net.yaml").read_text(encoding="utf-8")
     config = config.replace("name: fabric_test", "name: block_custody")
@@ -152,9 +158,9 @@ def up():
 
 
 def channel(name):
+    if re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,30}", name) is None:
+        raise ValueError("use a short, lower-case channel name")
     block = ARTIFACTS / f"{name}.block"
-    if block.exists():
-        raise RuntimeError(f"{block.name} already exists; choose a fresh channel name")
     source = NETWORK / "configtx" / "configtx.yaml"
     config = source.read_text(encoding="utf-8")
     for org, (msp, port) in ORGS.items():
@@ -166,20 +172,31 @@ def channel(name):
     config_path = config_directory / "configtx.yaml"
     config_path.write_text(config, encoding="utf-8")
     env = dict(os.environ, FABRIC_CFG_PATH=str(config_directory))
-    fabric("configtxgen", "-profile", "ChannelUsingRaft", "-outputBlock", block, "-channelID", name, env=env)
+    if not block.exists():
+        fabric("configtxgen", "-profile", "ChannelUsingRaft", "-outputBlock", block, "-channelID", name, env=env)
+    else:
+        inspected = json.loads(fabric("configtxgen", "-inspectBlock", block, env=env, capture=True))
+        header = inspected["data"]["data"][0]["payload"]["header"]["channel_header"]
+        if header["channel_id"] != name or int(inspected["header"]["number"]) != 0:
+            raise RuntimeError("the existing block does not match the requested channel genesis")
     tls = orderer_tls()
+    orderer_admin = ("-o", "localhost:7053", "--ca-file", tls / "ca.crt",
+                     "--client-cert", tls / "server.crt", "--client-key", tls / "server.key")
     for attempt in range(5):
         try:
-            fabric("osnadmin", "channel", "join", "--channelID", name, "--config-block", block,
-                   "-o", "127.0.0.1:7053", "--ca-file", tls / "ca.crt",
-                   "--client-cert", tls / "server.crt", "--client-key", tls / "server.key")
+            result = fabric("osnadmin", "channel", "list", *orderer_admin, capture=True)
+            joined = json.loads(result[result.index("{"):])["channels"]
+            if name not in {item["name"] for item in joined or []}:
+                fabric("osnadmin", "channel", "join", "--channelID", name, "--config-block", block, *orderer_admin)
             break
         except RuntimeError:
             if attempt == 4:
                 raise
             time.sleep(2)
     for org in ORGS:
-        peer(org, "channel", "join", "-b", f"/demo-artifacts/{block.name}")
+        listing = peer(org, "channel", "list", capture=True)
+        if name not in {line.strip() for line in listing.splitlines()}:
+            peer(org, "channel", "join", "-b", f"/demo-artifacts/{block.name}")
 
 
 def tgz(entries):
@@ -199,7 +216,7 @@ def go_env():
                 GOCACHE=str(cache / "build"), GOTELEMETRY="off")
 
 
-def deploy(name, version):
+def deploy(name, version, source_ref):
     if re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,30}", name) is None:
         raise ValueError("use a short, lower-case channel name")
     service = f"block-custody-cc-{name}"
@@ -207,10 +224,20 @@ def deploy(name, version):
     image = f"block-custody/chaincode:{name}"
     build = RUNTIME / service
     build.mkdir(exist_ok=True)
+    source = ROOT
+    if source_ref:
+        if source_ref not in {"pre-audit", "post-audit"}:
+            raise ValueError("use the pre-audit or post-audit source tag")
+        archive = build / "source.zip"
+        run("git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "--format=zip", "-o",
+            archive, source_ref, "chaincode", "client")
+        source = build / "source"
+        with zipfile.ZipFile(archive) as snapshot:
+            snapshot.extractall(source)
     env = dict(go_env(), GOOS="linux", GOARCH="amd64", CGO_ENABLED="0")
-    run("go", "build", "-trimpath", "-o", build / "chaincode", ".", cwd=ROOT / "chaincode", env=env)
+    run("go", "build", "-buildvcs=false", "-trimpath", "-o", build / "chaincode", ".", cwd=source / "chaincode", env=env)
     (build / "Dockerfile").write_text(
-        "FROM scratch\nCOPY chaincode /chaincode\nUSER 65532:65532\nENTRYPOINT [\"/chaincode\"]\n",
+        "FROM scratch\nCOPY --chmod=0555 chaincode /chaincode\nUSER 65532:65532\nENTRYPOINT [\"/chaincode\"]\n",
         encoding="utf-8",
     )
     run(*DOCKER, "build", "--tag", image, build)
@@ -222,25 +249,49 @@ def deploy(name, version):
     }))
     peer_package = f"/demo-artifacts/{pack.name}"
     package_id = peer("org1", "lifecycle", "chaincode", "calculatepackageid", peer_package, capture=True)
-    run(*DOCKER, "run", "-d", "--name", service, "--network", "block_custody",
-        "--label", "block.custody=demo", "-e", f"CHAINCODE_ID={package_id}", image)
+    names = run(*DOCKER, "container", "ls", "-a", "--format", "{{.Names}}", capture=True)
+    if service in names.splitlines():
+        existing = json.loads(run(*DOCKER, "container", "inspect", service, capture=True))[0]
+        image_id = run(*DOCKER, "image", "inspect", image, "--format", "{{.Id}}", capture=True)
+        if (existing["Config"]["Labels"].get("block.custody") != "demo"
+                or f"CHAINCODE_ID={package_id}" not in existing["Config"]["Env"]
+                or existing["Image"] != image_id):
+            raise RuntimeError("the channel already has a different chaincode service; use a fresh channel")
+        if not existing["State"]["Running"]:
+            run(*DOCKER, "start", service)
+    else:
+        run(*DOCKER, "run", "-d", "--name", service, "--network", "block_custody",
+            "--label", "block.custody=demo", "-e", f"CHAINCODE_ID={package_id}", image)
     for org in ORGS:
-        peer(org, "lifecycle", "chaincode", "install", peer_package)
+        installed = json.loads(peer(org, "lifecycle", "chaincode", "queryinstalled", "--output", "json", capture=True))
+        if package_id not in {item["package_id"] for item in installed.get("installed_chaincodes") or []}:
+            peer(org, "lifecycle", "chaincode", "install", peer_package)
 
     orderer = ("-o", "orderer.example.com:7050", "--tls", "--cafile", "/demo-artifacts/orderer-ca.crt")
     definition = ("--channelID", name, "--name", "evidence", "--version", version, "--sequence", "1")
-    for org in ORGS:
-        peer(org, "lifecycle", "chaincode", "approveformyorg", *orderer, *definition,
-             "--package-id", package_id)
-    peers = tuple(
-        arg for org, (_, port) in ORGS.items()
-        for arg in ("--peerAddresses", f"peer0.{org}.example.com:{port}", "--tlsRootCertFiles",
-                    f"/demo-artifacts/{org}-ca.crt")
-    )
-    peer("org1", "lifecycle", "chaincode", "commit", *orderer, *definition, *peers)
+    committed = json.loads(peer("org1", "lifecycle", "chaincode", "querycommitted",
+                                "--channelID", name, "--output", "json", capture=True))
+    existing = next((item for item in (committed.get("chaincode_definitions") or [])
+                     if item["name"] == "evidence"), None)
+    if existing is not None:
+        if existing["version"] != version or int(existing["sequence"]) != 1:
+            raise RuntimeError("the channel already has a different chaincode definition")
+    else:
+        readiness = json.loads(peer("org1", "lifecycle", "chaincode", "checkcommitreadiness",
+                                    *definition, "--output", "json", capture=True))
+        for org, (msp, _) in ORGS.items():
+            if not readiness["approvals"].get(msp, False):
+                peer(org, "lifecycle", "chaincode", "approveformyorg", *orderer, *definition,
+                     "--package-id", package_id)
+        peers = tuple(
+            arg for org, (_, port) in ORGS.items()
+            for arg in ("--peerAddresses", f"peer0.{org}.example.com:{port}", "--tlsRootCertFiles",
+                        f"/demo-artifacts/{org}-ca.crt")
+        )
+        peer("org1", "lifecycle", "chaincode", "commit", *orderer, *definition, *peers)
     peer("org1", "lifecycle", "chaincode", "querycommitted", "--channelID", name, "--name", "evidence")
-    run("go", "build", "-trimpath", "-o", ROOT / "bin" / f"custody{EXE}", ".",
-        cwd=ROOT / "client", env=go_env())
+    run("go", "build", "-mod=mod", "-buildvcs=false", "-trimpath", "-o", ROOT / "bin" / f"custody-{name}{EXE}", ".",
+        cwd=source / "client", env=go_env())
 
 
 def main():
@@ -248,6 +299,7 @@ def main():
     parser.add_argument("action", choices=("prepare", "up", "channel", "deploy", "status"))
     parser.add_argument("--channel", default="custody")
     parser.add_argument("--version", default="1.0")
+    parser.add_argument("--ref", choices=("pre-audit", "post-audit"))
     args = parser.parse_args()
     if args.action == "prepare":
         prepare()
@@ -256,7 +308,7 @@ def main():
     elif args.action == "channel":
         channel(args.channel)
     elif args.action == "deploy":
-        deploy(args.channel, args.version)
+        deploy(args.channel, args.version, args.ref)
     else:
         run(*COMPOSE, "ps")
 
