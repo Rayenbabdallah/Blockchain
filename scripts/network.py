@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -9,6 +10,7 @@ import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -231,7 +233,7 @@ def deploy(name, version, source_ref):
         archive = build / "source.zip"
         run("git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "--format=zip", "-o",
             archive, source_ref, "chaincode", "client")
-        source = build / "source"
+        source = Path(tempfile.mkdtemp(prefix="source-", dir=build))
         with zipfile.ZipFile(archive) as snapshot:
             snapshot.extractall(source)
     env = dict(go_env(), GOOS="linux", GOARCH="amd64", CGO_ENABLED="0")
@@ -240,7 +242,6 @@ def deploy(name, version, source_ref):
         "FROM scratch\nCOPY --chmod=0555 chaincode /chaincode\nUSER 65532:65532\nENTRYPOINT [\"/chaincode\"]\n",
         encoding="utf-8",
     )
-    run(*DOCKER, "build", "--tag", image, build)
     pack = ARTIFACTS / f"{label}.tar.gz"
     connection = {"address": f"{service}:9999", "dial_timeout": "10s", "tls_required": False}
     pack.write_bytes(tgz({
@@ -252,14 +253,24 @@ def deploy(name, version, source_ref):
     names = run(*DOCKER, "container", "ls", "-a", "--format", "{{.Names}}", capture=True)
     if service in names.splitlines():
         existing = json.loads(run(*DOCKER, "container", "inspect", service, capture=True))[0]
-        image_id = run(*DOCKER, "image", "inspect", image, "--format", "{{.Id}}", capture=True)
         if (existing["Config"]["Labels"].get("block.custody") != "demo"
                 or f"CHAINCODE_ID={package_id}" not in existing["Config"]["Env"]
-                or existing["Image"] != image_id):
+                or existing["Config"]["Entrypoint"] != ["/chaincode"]
+                or existing["Config"]["User"] != "65532:65532"):
             raise RuntimeError("the channel already has a different chaincode service; use a fresh channel")
+        with tempfile.NamedTemporaryFile(dir=build, prefix="running-chaincode-", delete=False) as copy:
+            deployed = Path(copy.name)
+        try:
+            run(*DOCKER, "cp", f"{service}:/chaincode", deployed)
+            with deployed.open("rb") as active, (build / "chaincode").open("rb") as candidate:
+                if hashlib.file_digest(active, "sha256").digest() != hashlib.file_digest(candidate, "sha256").digest():
+                    raise RuntimeError("the deployed chaincode binary differs; use a fresh channel")
+        finally:
+            deployed.unlink(missing_ok=True)
         if not existing["State"]["Running"]:
             run(*DOCKER, "start", service)
     else:
+        run(*DOCKER, "build", "--tag", image, build)
         run(*DOCKER, "run", "-d", "--name", service, "--network", "block_custody",
             "--label", "block.custody=demo", "-e", f"CHAINCODE_ID={package_id}", image)
     for org in ORGS:
