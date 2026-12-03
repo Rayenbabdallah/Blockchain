@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "sourceDevice": "DEMO-DEVICE",
+  "steps": {
+    "identify-device": "Recorded the synthetic device reference.",
+    "write-protection": "Not applicable to a generated fixture with no physical storage device.",
+    "image-media": "Prepared a synthetic file representing the image.",
+    "verify-hash": "Calculated the SHA-256 digest of the synthetic image file."
+  }
+}

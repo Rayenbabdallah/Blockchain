@@ -1,0 +1,7 @@
+/.fabric/
+/.cache/
+/bin/
+/__pycache__/
+**/__pycache__/
+*.pem
+*_sk
