@@ -56,7 +56,7 @@ def write_manifest(channel, record):
     return path
 
 
-def run_case(channel, index, after):
+def run_case(channel, index, after, *, on_progress=None):
     evidence_id = f"EVIDENCE-{index:03d}"
     image = FIXTURES / "evidence.img"
     checklist = FIXTURES / "checklist.json"
@@ -66,7 +66,10 @@ def run_case(channel, index, after):
 
     def step(role, command, *args):
         result = invoke(channel, role, command, evidence_id, *args)
-        transactions.append({"action": command, **result})
+        entry = {"action": command, **result}
+        transactions.append(entry)
+        if on_progress is not None:
+            on_progress("commit", entry)
 
     def reject(name, role, command, *args, message):
         invoke(channel, role, command, evidence_id, *args, rejection=message)
@@ -102,6 +105,8 @@ def run_case(channel, index, after):
     pending = invoke(channel, "responder", "read", evidence_id)
     if (pending["status"], pending["currentCustodian"], pending["pendingRecipient"]) != ("pending", COMPANY, LAB):
         raise RuntimeError("The recorded custodian changed before acceptance")
+    if on_progress is not None:
+        on_progress("pending", pending)
     reject("image hash mismatch", "lab-examiner", "accept", FIXTURES / "different.img",
            message="received image hash differs")
     step("lab-examiner", "accept", image)

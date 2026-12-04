@@ -31,6 +31,25 @@ latencies, expected rejection outcomes, and the custody history seen by both
 organizations. The replay retries transient read-only failures. If a write has
 an unknown outcome, consult the transaction status before submitting it again.
 
+## Browser demo
+
+From the repository directory, run:
+
+    python scripts/web_demo.py
+
+Open [the local demo](http://127.0.0.1:8765) in a browser. Recorded evidence is
+available as soon as the demo loads. With Docker Desktop and the two Fabric
+channels running, select **Run live comparison** to commit a fresh synthetic
+case on both releases and view its event history.
+
+The app defaults to the presentation computer's channels, `custody-before`
+and `custody-after-eval`. With the fresh channels created above, use:
+
+    python scripts/web_demo.py --before-channel demo-before --after-channel demo-after
+
+Keep the terminal open while presenting. The app listens on the local machine
+and uses the same Fabric client as the command-line replay.
+
 ## Design
 
 - Company peer (Org1), independent laboratory peer (Org2), and a local single
