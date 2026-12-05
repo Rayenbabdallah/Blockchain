@@ -1,0 +1,100 @@
+{
+  "pre": {
+    "goVet": {
+      "passed": true,
+      "output": ""
+    },
+    "tests": {
+      "passed": true,
+      "testFunctions": 0,
+      "coveragePercent": 0.0
+    },
+    "race": {
+      "passed": true,
+      "output": "?   \tdigital-evidence/chaincode\t[no test files]"
+    },
+    "lines": 370,
+    "patterns": [
+      {
+        "rule": "ID1",
+        "title": "Authorization by certificate common name",
+        "risk": "Any CA-issued name grants the role",
+        "lines": [
+          88
+        ]
+      },
+      {
+        "rule": "JS1",
+        "title": "Lenient JSON decoding",
+        "risk": "Duplicate or unknown fields accepted silently",
+        "lines": [
+          152,
+          346
+        ]
+      },
+      {
+        "rule": "ID2",
+        "title": "No enrollment attribute check",
+        "risk": "Role is not bound to the issuing CA",
+        "lines": []
+      },
+      {
+        "rule": "EP1",
+        "title": "No key-level endorsement policy",
+        "risk": "A key relies only on the chaincode-level policy",
+        "lines": []
+      },
+      {
+        "rule": "RD1",
+        "title": "Unchecked reads of case data",
+        "risk": "Any channel member reads every case",
+        "lines": []
+      }
+    ]
+  },
+  "post": {
+    "goVet": {
+      "passed": true,
+      "output": ""
+    },
+    "tests": {
+      "passed": true,
+      "testFunctions": 13,
+      "coveragePercent": 75.3
+    },
+    "race": {
+      "passed": true,
+      "output": "ok  \tdigital-evidence/chaincode\t1.660s"
+    },
+    "lines": 707,
+    "patterns": [
+      {
+        "rule": "ND5",
+        "title": "Network or file access in a transaction",
+        "risk": "External state differs between peers",
+        "lines": [
+          675,
+          679,
+          683
+        ]
+      },
+      {
+        "rule": "ID1",
+        "title": "Authorization by certificate common name",
+        "risk": "Any CA-issued name grants the role",
+        "lines": [
+          145
+        ]
+      },
+      {
+        "rule": "JS1",
+        "title": "Lenient JSON decoding",
+        "risk": "Duplicate or unknown fields accepted silently",
+        "lines": [
+          210,
+          656
+        ]
+      }
+    ]
+  }
+}

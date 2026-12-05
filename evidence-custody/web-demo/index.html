@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a forensic evidence handoff before and after an independent blockchain audit.">
+  <title>Digital Evidence Chain of Custody | Fabric Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Evidence Custody Demo</a>
+      <nav aria-label="Page sections">
+        <a href="#comparison">Comparison</a>
+        <a href="#history">Ledger history</a>
+        <a href="#evaluation">Audit results</a>
+      </nav>
+      <span class="local-label">Classroom prototype</span>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="platform">Hyperledger Fabric 3.1.5</p>
+        <h1 id="page-title">Digital evidence<br class="desktop-break"> chain of custody</h1>
+        <p class="hero-description">Follow a forensic disk image from the affected company to an independent laboratory. Compare the same handoff before and after the audit.</p>
+        <div class="primary-actions">
+          <button type="button" class="primary-button" id="run-demo" disabled>Run live comparison</button>
+          <a class="secondary-link" href="#comparison">View custody records</a>
+        </div>
+        <p id="run-status" class="run-status" role="status">Loading recorded evidence.</p>
+      </div>
+      <figure class="network">
+        <figcaption>Company-to-lab handoff</figcaption>
+        <div class="network-path">
+          <div class="network-node">
+            <span class="node-icon document-icon" aria-hidden="true"></span>
+            <strong>Affected company</strong>
+            <span>Registers and signs</span>
+          </div>
+          <span class="network-link" aria-hidden="true"></span>
+          <div class="network-node">
+            <span class="node-icon shield-icon" aria-hidden="true"></span>
+            <strong>Independent lab</strong>
+            <span>Verifies and accepts</span>
+          </div>
+        </div>
+        <div class="ledger-line">
+          <span class="ledger-icon" aria-hidden="true"></span>
+          <div><strong>Shared Fabric ledger</strong><span>Recorded custody changes on valid commit</span></div>
+        </div>
+      </figure>
+    </section>
+
+    <section id="comparison" class="section" aria-labelledby="comparison-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="comparison-title">Custody comparison</h2>
+          <p id="comparison-description">Recorded case EVIDENCE-001 from the project evaluation.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Evidence source">
+          <button type="button" id="view-recorded" aria-pressed="true">Recorded evidence</button>
+          <button type="button" id="view-live" aria-pressed="false" disabled>Live run</button>
+        </div>
+      </div>
+      <div id="run-error" class="message" role="status" hidden></div>
+      <div id="release-cards" class="release-grid" aria-busy="true"></div>
+    </section>
+
+    <section id="history" class="section" aria-labelledby="history-title">
+      <div class="section-heading">
+        <div><h2 id="history-title">Ledger history</h2><p id="history-description">Inspect the signed events for the selected release.</p></div>
+        <div class="segmented" role="group" aria-label="Release history">
+          <button type="button" id="history-before" aria-pressed="false">Before audit</button>
+          <button type="button" id="history-after" aria-pressed="true">After audit</button>
+        </div>
+      </div>
+      <div class="history-grid">
+        <div class="history-panel" id="history-panel"></div>
+        <aside class="proof-panel" id="proof-panel" aria-label="Acceptance and verification details"></aside>
+      </div>
+    </section>
+
+    <section id="evaluation" class="section" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <div><h2 id="evaluation-title">Audit evaluation</h2><p>Recorded results from ten handoffs per release and 80 comparable timed writes per release.</p></div>
+      </div>
+      <div class="evaluation-grid">
+        <div class="table-panel" id="metrics"></div>
+        <aside class="audit-panel">
+          <h3>Post-audit controls</h3>
+          <ul class="reviewers" aria-label="Post-audit controls">
+            <li>Checklist validated by every endorsing peer</li>
+            <li>Roles from Fabric CA certificate attributes</li>
+            <li>Image digest sealed until the lab verifies</li>
+            <li>Failed verification committed as an event</li>
+            <li>Both organizations endorse every key</li>
+            <li>Four-node SmartBFT ordering</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <noscript><p class="message">Enable JavaScript to inspect the evidence and start the live replay.</p></noscript>
+  </main>
+  <footer class="site-footer"><div class="shell">Blockchain course project &middot; Synthetic evidence only</div></footer>
+</body>
+</html>

@@ -1,0 +1,4264 @@
+{
+  "channel": "custody-post",
+  "profile": "post",
+  "summary": {
+    "successfulHandoffs": 10,
+    "handoffsAttempted": 10,
+    "correctRejections": 30,
+    "rejectionChecks": 30,
+    "completeConsistentHistories": 10,
+    "additionalAuditRejections": 100,
+    "committedRejections": 10,
+    "commitLookupsVerified": 10,
+    "totalCommittedTransactions": 110,
+    "timedTransactions": 80,
+    "medianCommitMs": 1980.947,
+    "p95CommitMs": 2002.88,
+    "transactionsPerBlock": 1.0,
+    "medianEndorseMs": 190.422,
+    "medianOrderMs": 2.731,
+    "medianCommitWaitMs": 1759.758
+  },
+  "cases": [
+    {
+      "evidenceId": "EVIDENCE-301",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "3de9713926650483cdfcb3247b8fdd59091595faea524ee2eb8255dab2d868cd",
+          "block": 5,
+          "status": "VALID",
+          "endorseMs": 84.991,
+          "orderMs": 2.759,
+          "commitWaitMs": 941.871,
+          "commitMs": 1029.622
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "c7bebe2b045c2379e5203df3c29dd9fb6da2b0767dfc946d73a6e5b8cb53b4e1",
+          "block": 6,
+          "status": "VALID",
+          "endorseMs": 83.227,
+          "orderMs": 13.042,
+          "commitWaitMs": 1361.336,
+          "commitMs": 1457.606
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "2598eb9735fa08f2ae36c4e6e4d2135927ebe401cb3ab998b2654ea9f5eb8185",
+          "block": 7,
+          "status": "VALID",
+          "endorseMs": 206.458,
+          "orderMs": 2.368,
+          "commitWaitMs": 1771.832,
+          "commitMs": 1980.659
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "fb7fc7f99baf85eb3f731ee2e62a5e5951697ae5854fd92d78dbff012bf01fd7",
+          "block": 8,
+          "status": "VALID",
+          "endorseMs": 211.604,
+          "orderMs": 2.86,
+          "commitWaitMs": 1773.629,
+          "commitMs": 1988.094
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "fac740f75c68424cb30f054432094e3d199e822d713bfe60faa99f99e868977f",
+          "block": 9,
+          "status": "VALID",
+          "endorseMs": 165.218,
+          "orderMs": 5.973,
+          "commitWaitMs": 1815.963,
+          "commitMs": 1987.155
+        },
+        {
+          "action": "finalize",
+          "transactionId": "8044954c14e249f3eae14a6fbc78e4058bf0bb2a81ba79c8929f7df97d117a5b",
+          "block": 10,
+          "status": "VALID",
+          "endorseMs": 176.769,
+          "orderMs": 4.665,
+          "commitWaitMs": 1279.477,
+          "commitMs": 1460.911
+        },
+        {
+          "action": "approve",
+          "transactionId": "198d2d53448fc50aa1c2d9e8ad2955b3cb857e9c734cec79a6b800a4b39b9127",
+          "block": 11,
+          "status": "VALID",
+          "endorseMs": 392.038,
+          "orderMs": 5.653,
+          "commitWaitMs": 1328.612,
+          "commitMs": 1726.304
+        },
+        {
+          "action": "propose",
+          "transactionId": "a7373784ea93b761bc85769a082f501f5f23c8b5443521f570ecaebfcc16a0ca",
+          "block": 12,
+          "status": "VALID",
+          "endorseMs": 146.563,
+          "orderMs": 2.654,
+          "commitWaitMs": 1839.127,
+          "commitMs": 1988.346
+        },
+        {
+          "action": "reject",
+          "transactionId": "70cf77cc882f3c66ca7e03484d8fc57781fc1f4a071f8aadd03b104ad6386542",
+          "block": 13,
+          "status": "VALID",
+          "endorseMs": 149.224,
+          "orderMs": 10.766,
+          "commitWaitMs": 1146.27,
+          "commitMs": 1306.26,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "7954f61ca73c51c12ab32cc01f3b6e4efec8d463f2e29f538857060a48bb0f6a",
+          "block": 14,
+          "status": "VALID",
+          "endorseMs": 191.62,
+          "orderMs": 6.978,
+          "commitWaitMs": 1372.022,
+          "commitMs": 1570.621,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "2a212439554c022ef103efc084ac2ec3546fd7cecbb1d6b48614c764b8aa47d1",
+          "block": 15,
+          "status": "VALID",
+          "endorseMs": 177.852,
+          "orderMs": 2.202,
+          "commitWaitMs": 1635.311,
+          "commitMs": 1815.366
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-301",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "88f7dbe5587f14e1f632d9874061b85f42ef1ef835fb90741af04f8819b47b6f",
+        "sealDigest": "85c45a761121f3e8bae19fc6e063c01e6055aca2869d88e6d5a4223d56e2fe39",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:40.6062982Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:42.0890618Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:44.0955504Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:46.1098976Z"
+          }
+        ],
+        "checklistHash": "d6281906775c68618cb3a9ca1a473d036a1494bbdef259e95b84a17b713643a2",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-301",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "88f7dbe5587f14e1f632d9874061b85f42ef1ef835fb90741af04f8819b47b6f",
+        "sealDigest": "85c45a761121f3e8bae19fc6e063c01e6055aca2869d88e6d5a4223d56e2fe39",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "48f29eb145a6ace69535076c82bdcce612753ef50d2c641128bf07931d1f4852",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:40.6062982Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:42.0890618Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:44.0955504Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:44:46.1098976Z"
+          }
+        ],
+        "checklistHash": "d6281906775c68618cb3a9ca1a473d036a1494bbdef259e95b84a17b713643a2",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "3de9713926650483cdfcb3247b8fdd59091595faea524ee2eb8255dab2d868cd",
+          "assertedAt": "2026-12-04T17:44:39.024535Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "c7bebe2b045c2379e5203df3c29dd9fb6da2b0767dfc946d73a6e5b8cb53b4e1",
+          "assertedAt": "2026-12-04T17:44:40.6062982Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "2598eb9735fa08f2ae36c4e6e4d2135927ebe401cb3ab998b2654ea9f5eb8185",
+          "assertedAt": "2026-12-04T17:44:42.0890618Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "fb7fc7f99baf85eb3f731ee2e62a5e5951697ae5854fd92d78dbff012bf01fd7",
+          "assertedAt": "2026-12-04T17:44:44.0955504Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "fac740f75c68424cb30f054432094e3d199e822d713bfe60faa99f99e868977f",
+          "assertedAt": "2026-12-04T17:44:46.1098976Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "8044954c14e249f3eae14a6fbc78e4058bf0bb2a81ba79c8929f7df97d117a5b",
+          "assertedAt": "2026-12-04T17:44:48.6585691Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "d6281906775c68618cb3a9ca1a473d036a1494bbdef259e95b84a17b713643a2"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "198d2d53448fc50aa1c2d9e8ad2955b3cb857e9c734cec79a6b800a4b39b9127",
+          "assertedAt": "2026-12-04T17:44:50.4075708Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "d6281906775c68618cb3a9ca1a473d036a1494bbdef259e95b84a17b713643a2"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "a7373784ea93b761bc85769a082f501f5f23c8b5443521f570ecaebfcc16a0ca",
+          "assertedAt": "2026-12-04T17:44:52.1622636Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "70cf77cc882f3c66ca7e03484d8fc57781fc1f4a071f8aadd03b104ad6386542",
+          "assertedAt": "2026-12-04T17:44:54.8488818Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "7954f61ca73c51c12ab32cc01f3b6e4efec8d463f2e29f538857060a48bb0f6a",
+          "assertedAt": "2026-12-04T17:44:56.6014412Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "2a212439554c022ef103efc084ac2ec3546fd7cecbb1d6b48614c764b8aa47d1",
+          "assertedAt": "2026-12-04T17:44:58.3756212Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-302",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "1ef0f8b7ea1fa988ccfe528c4144a0ff6d7fd931c5b113d0e1822ecfc3d67053",
+          "block": 16,
+          "status": "VALID",
+          "endorseMs": 563.478,
+          "orderMs": 8.898,
+          "commitWaitMs": 1983.446,
+          "commitMs": 2555.823
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "ccb97ffc95ac6c723a018bba867624f6936096c8c5f2efefb8f5db7a6cb5ee3e",
+          "block": 17,
+          "status": "VALID",
+          "endorseMs": 215.161,
+          "orderMs": 2.7,
+          "commitWaitMs": 867.319,
+          "commitMs": 1085.181
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "3d20080fd1b86a7c592fc3243c34c4a4f5e97b0a5812611b8955e5b61594b3b4",
+          "block": 18,
+          "status": "VALID",
+          "endorseMs": 196.079,
+          "orderMs": 2.288,
+          "commitWaitMs": 1791.116,
+          "commitMs": 1989.484
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "11ecd6b79813a30e0fb775eed4fb54a8f5ab7f1946847c89c29abbe234449a88",
+          "block": 19,
+          "status": "VALID",
+          "endorseMs": 257.31,
+          "orderMs": 17.006,
+          "commitWaitMs": 1712.309,
+          "commitMs": 1986.626
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "35dcb662de4114245161cfec0d74c56c5f5d32bffdb5a0df0adb9d120605c295",
+          "block": 20,
+          "status": "VALID",
+          "endorseMs": 135.729,
+          "orderMs": 1.86,
+          "commitWaitMs": 1851.683,
+          "commitMs": 1989.273
+        },
+        {
+          "action": "finalize",
+          "transactionId": "c43928f80088147554e1fd7af170f7b70fb8893641e37c51dbe3c47b55b9429b",
+          "block": 21,
+          "status": "VALID",
+          "endorseMs": 220.686,
+          "orderMs": 2.059,
+          "commitWaitMs": 182.551,
+          "commitMs": 405.297
+        },
+        {
+          "action": "approve",
+          "transactionId": "abfabfed22e5d6ef46802f164ad26751f947bc219b8c933925c33412d47682e2",
+          "block": 22,
+          "status": "VALID",
+          "endorseMs": 178.587,
+          "orderMs": 3.267,
+          "commitWaitMs": 1564.973,
+          "commitMs": 1746.828
+        },
+        {
+          "action": "propose",
+          "transactionId": "2b986f8b7a565284cb5fbe2b3538cd560a2aa16d98504654ecd077190d00759a",
+          "block": 23,
+          "status": "VALID",
+          "endorseMs": 175.91,
+          "orderMs": 2.8,
+          "commitWaitMs": 1823.526,
+          "commitMs": 2002.236
+        },
+        {
+          "action": "reject",
+          "transactionId": "7d7d963de85319dba5273d6ba04b9114295c939250ed092dbd1e6d4238e99d72",
+          "block": 24,
+          "status": "VALID",
+          "endorseMs": 139.163,
+          "orderMs": 2.824,
+          "commitWaitMs": 715.588,
+          "commitMs": 857.576,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "dab8c52cac87869a8a81ab186c0095087dce05e811f60432335db15b0fb5b414",
+          "block": 25,
+          "status": "VALID",
+          "endorseMs": 113.652,
+          "orderMs": 2.087,
+          "commitWaitMs": 1664.82,
+          "commitMs": 1780.56,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "be12f04e41d75f7147bedd2a745b460ea080d61724f2da3f84a79b0a318ddc14",
+          "block": 26,
+          "status": "VALID",
+          "endorseMs": 342.155,
+          "orderMs": 2.553,
+          "commitWaitMs": 1135.226,
+          "commitMs": 1479.936
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-302",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "6c8bb6d7a6f6724fb6db22c41c914b42484320decc1f38c4ec0d224bd7be0938",
+        "sealDigest": "822ab121ac938f6c22a9567410eb1852805f9ca7cb495dc6ded494be5e0725a0",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:05.1432465Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:06.2569459Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:08.2725764Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:10.2852363Z"
+          }
+        ],
+        "checklistHash": "3cb0ee44f05ea6a437add522f8cffae0e93fb1d9019d4bf69609789097b8b1ed",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-302",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "6c8bb6d7a6f6724fb6db22c41c914b42484320decc1f38c4ec0d224bd7be0938",
+        "sealDigest": "822ab121ac938f6c22a9567410eb1852805f9ca7cb495dc6ded494be5e0725a0",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "5edc29da34fc6028836e50b8313308f2d479d6a2f94eadbddac6198340d74a5e",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:05.1432465Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:06.2569459Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:08.2725764Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:10.2852363Z"
+          }
+        ],
+        "checklistHash": "3cb0ee44f05ea6a437add522f8cffae0e93fb1d9019d4bf69609789097b8b1ed",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "1ef0f8b7ea1fa988ccfe528c4144a0ff6d7fd931c5b113d0e1822ecfc3d67053",
+          "assertedAt": "2026-12-04T17:45:01.6572527Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "ccb97ffc95ac6c723a018bba867624f6936096c8c5f2efefb8f5db7a6cb5ee3e",
+          "assertedAt": "2026-12-04T17:45:05.1432465Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "3d20080fd1b86a7c592fc3243c34c4a4f5e97b0a5812611b8955e5b61594b3b4",
+          "assertedAt": "2026-12-04T17:45:06.2569459Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "11ecd6b79813a30e0fb775eed4fb54a8f5ab7f1946847c89c29abbe234449a88",
+          "assertedAt": "2026-12-04T17:45:08.2725764Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "35dcb662de4114245161cfec0d74c56c5f5d32bffdb5a0df0adb9d120605c295",
+          "assertedAt": "2026-12-04T17:45:10.2852363Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "c43928f80088147554e1fd7af170f7b70fb8893641e37c51dbe3c47b55b9429b",
+          "assertedAt": "2026-12-04T17:45:13.8842849Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "3cb0ee44f05ea6a437add522f8cffae0e93fb1d9019d4bf69609789097b8b1ed"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "abfabfed22e5d6ef46802f164ad26751f947bc219b8c933925c33412d47682e2",
+          "assertedAt": "2026-12-04T17:45:14.5657018Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "3cb0ee44f05ea6a437add522f8cffae0e93fb1d9019d4bf69609789097b8b1ed"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "2b986f8b7a565284cb5fbe2b3538cd560a2aa16d98504654ecd077190d00759a",
+          "assertedAt": "2026-12-04T17:45:16.340919Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "7d7d963de85319dba5273d6ba04b9114295c939250ed092dbd1e6d4238e99d72",
+          "assertedAt": "2026-12-04T17:45:19.4877367Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "dab8c52cac87869a8a81ab186c0095087dce05e811f60432335db15b0fb5b414",
+          "assertedAt": "2026-12-04T17:45:20.5737042Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "be12f04e41d75f7147bedd2a745b460ea080d61724f2da3f84a79b0a318ddc14",
+          "assertedAt": "2026-12-04T17:45:22.900917Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-303",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "aaa93d6a1e63a1f8ca6d599e05a3b08e88836d0c1a1b9bc2bc798030b791459a",
+          "block": 27,
+          "status": "VALID",
+          "endorseMs": 229.81,
+          "orderMs": 3.808,
+          "commitWaitMs": 1755.574,
+          "commitMs": 1989.192
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "9f6b1965c1996e89c39aac7a9cd4a856a8f66d45d9ff8dc98eb4266e6bf4e36f",
+          "block": 28,
+          "status": "VALID",
+          "endorseMs": 152.369,
+          "orderMs": 1.724,
+          "commitWaitMs": 1173.828,
+          "commitMs": 1327.922
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "844245d18aeb3fb84b5357f5fe38bd5ff772436ab6cca4641dbd5228937ea5b1",
+          "block": 29,
+          "status": "VALID",
+          "endorseMs": 107.313,
+          "orderMs": 3.52,
+          "commitWaitMs": 1876.731,
+          "commitMs": 1987.565
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "a4fb6988a72ec0c027cac78badaa736b7078ba610e0296a2e750fa855961a7ce",
+          "block": 30,
+          "status": "VALID",
+          "endorseMs": 103.028,
+          "orderMs": 1.803,
+          "commitWaitMs": 1898.048,
+          "commitMs": 2002.88
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "7daaac4f16d1a8298f08fc3da39ac3b7e0dd8fd685e8c72a505448b9a3bed9ea",
+          "block": 31,
+          "status": "VALID",
+          "endorseMs": 199.465,
+          "orderMs": 2.206,
+          "commitWaitMs": 1788.362,
+          "commitMs": 1990.034
+        },
+        {
+          "action": "finalize",
+          "transactionId": "c4f853bec23362a4b9bb53e443bf9ed855d03f0e9c68fce5189c6fc7195918ef",
+          "block": 32,
+          "status": "VALID",
+          "endorseMs": 256.873,
+          "orderMs": 2.307,
+          "commitWaitMs": 1120.042,
+          "commitMs": 1379.223
+        },
+        {
+          "action": "approve",
+          "transactionId": "1a417ab37245977f3672c173a2bc75085e189cf510be36b4616512a7d491caa8",
+          "block": 33,
+          "status": "VALID",
+          "endorseMs": 192.567,
+          "orderMs": 2.287,
+          "commitWaitMs": 1082.162,
+          "commitMs": 1277.017
+        },
+        {
+          "action": "propose",
+          "transactionId": "9ce8593cef5e45127e13fc04e238e561a2e634b3c5271f56e1a7535bd9069a52",
+          "block": 34,
+          "status": "VALID",
+          "endorseMs": 325.425,
+          "orderMs": 3.537,
+          "commitWaitMs": 1671.188,
+          "commitMs": 2000.151
+        },
+        {
+          "action": "reject",
+          "transactionId": "7a76cc9b31bed180b47312e9ed4ca77372f71ad978aed1d5b2ca23d968a10019",
+          "block": 35,
+          "status": "VALID",
+          "endorseMs": 331.54,
+          "orderMs": 2.314,
+          "commitWaitMs": 918.214,
+          "commitMs": 1252.069,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "2e100607e9c6d5017e7eb1dfe4b6ad04cf78002b673548e9cb1c98209533ca55",
+          "block": 36,
+          "status": "VALID",
+          "endorseMs": 225.294,
+          "orderMs": 2.071,
+          "commitWaitMs": 1044.189,
+          "commitMs": 1271.555,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "7cc809f0e122b8a7bd6ef956208c92c3e1f91760b6164175b45f976779da25ea",
+          "block": 37,
+          "status": "VALID",
+          "endorseMs": 175.375,
+          "orderMs": 5.648,
+          "commitWaitMs": 1576.081,
+          "commitMs": 1757.106
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-303",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "288a029a4aabed9d0aafddfcf18aff78348cb906944340d0c0e99898d8968e49",
+        "sealDigest": "ab61552ecd304c2ef0036496099b6bfc4ae41049d18602370ef4d086c4a82eb4",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:29.086741Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:30.4415082Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:32.4528585Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:34.4807703Z"
+          }
+        ],
+        "checklistHash": "1df9af3fcb290b3c97397095b0a5c7db7448d213ac3242a9dfb409eb4281fd43",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-303",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "288a029a4aabed9d0aafddfcf18aff78348cb906944340d0c0e99898d8968e49",
+        "sealDigest": "ab61552ecd304c2ef0036496099b6bfc4ae41049d18602370ef4d086c4a82eb4",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "5a91db926bfa29bf7c3f1bbf105454605018a28734cb60bf81956997e5ae1451",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:29.086741Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:30.4415082Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:32.4528585Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:34.4807703Z"
+          }
+        ],
+        "checklistHash": "1df9af3fcb290b3c97397095b0a5c7db7448d213ac3242a9dfb409eb4281fd43",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "aaa93d6a1e63a1f8ca6d599e05a3b08e88836d0c1a1b9bc2bc798030b791459a",
+          "assertedAt": "2026-12-04T17:45:26.4032326Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "9f6b1965c1996e89c39aac7a9cd4a856a8f66d45d9ff8dc98eb4266e6bf4e36f",
+          "assertedAt": "2026-12-04T17:45:29.086741Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "844245d18aeb3fb84b5357f5fe38bd5ff772436ab6cca4641dbd5228937ea5b1",
+          "assertedAt": "2026-12-04T17:45:30.4415082Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "a4fb6988a72ec0c027cac78badaa736b7078ba610e0296a2e750fa855961a7ce",
+          "assertedAt": "2026-12-04T17:45:32.4528585Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "7daaac4f16d1a8298f08fc3da39ac3b7e0dd8fd685e8c72a505448b9a3bed9ea",
+          "assertedAt": "2026-12-04T17:45:34.4807703Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "c4f853bec23362a4b9bb53e443bf9ed855d03f0e9c68fce5189c6fc7195918ef",
+          "assertedAt": "2026-12-04T17:45:37.1065167Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "1df9af3fcb290b3c97397095b0a5c7db7448d213ac3242a9dfb409eb4281fd43"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "1a417ab37245977f3672c173a2bc75085e189cf510be36b4616512a7d491caa8",
+          "assertedAt": "2026-12-04T17:45:39.2285666Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "1df9af3fcb290b3c97397095b0a5c7db7448d213ac3242a9dfb409eb4281fd43"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "9ce8593cef5e45127e13fc04e238e561a2e634b3c5271f56e1a7535bd9069a52",
+          "assertedAt": "2026-12-04T17:45:40.5303171Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "7a76cc9b31bed180b47312e9ed4ca77372f71ad978aed1d5b2ca23d968a10019",
+          "assertedAt": "2026-12-04T17:45:43.2952883Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "2e100607e9c6d5017e7eb1dfe4b6ad04cf78002b673548e9cb1c98209533ca55",
+          "assertedAt": "2026-12-04T17:45:45.2928278Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "7cc809f0e122b8a7bd6ef956208c92c3e1f91760b6164175b45f976779da25ea",
+          "assertedAt": "2026-12-04T17:45:46.8185475Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-304",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "525c63d375608c69daedf27a804ecd6ec8cd57c7173763b71671393fda64dbd6",
+          "block": 38,
+          "status": "VALID",
+          "endorseMs": 490.283,
+          "orderMs": 2.36,
+          "commitWaitMs": 503.975,
+          "commitMs": 996.618
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "d9eb8e5e908647c3acb4db3fb42202295033ef48f8b91721e172ec4e2806b202",
+          "block": 39,
+          "status": "VALID",
+          "endorseMs": 453.797,
+          "orderMs": 6.241,
+          "commitWaitMs": 934.451,
+          "commitMs": 1394.49
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "03d25e6634c6fe7ec02da3571c1be4f07f17a0b192d38c07c968c8e61d9f0b55",
+          "block": 40,
+          "status": "VALID",
+          "endorseMs": 209.161,
+          "orderMs": 3.201,
+          "commitWaitMs": 1776.421,
+          "commitMs": 1988.785
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "f06b4c843de047e0d1896c555510dfbe782be603d2c652aa82897fe33287e835",
+          "block": 41,
+          "status": "VALID",
+          "endorseMs": 189.761,
+          "orderMs": 8.635,
+          "commitWaitMs": 1786.512,
+          "commitMs": 1984.91
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "2f894276932b841a2d855869a20e20d3c6e4737b4ab46e6b14a06649a72c12a5",
+          "block": 42,
+          "status": "VALID",
+          "endorseMs": 396.558,
+          "orderMs": 7.022,
+          "commitWaitMs": 1585.921,
+          "commitMs": 1989.502
+        },
+        {
+          "action": "finalize",
+          "transactionId": "67c93787ec853571f375a382b476f2e01a5bc545b4450be616a0ade8664344cf",
+          "block": 43,
+          "status": "VALID",
+          "endorseMs": 199.027,
+          "orderMs": 1.929,
+          "commitWaitMs": 1168.172,
+          "commitMs": 1369.129
+        },
+        {
+          "action": "approve",
+          "transactionId": "e345065ccf1a6a021f3be12628be2f379c6c26ac7106840582158c8e1b6d3c60",
+          "block": 44,
+          "status": "VALID",
+          "endorseMs": 312.972,
+          "orderMs": 1.632,
+          "commitWaitMs": 1149.753,
+          "commitMs": 1464.358
+        },
+        {
+          "action": "propose",
+          "transactionId": "319724005d0098bcdb57c54e9f014bd6febe94d23914f7b5a4b609680420a815",
+          "block": 45,
+          "status": "VALID",
+          "endorseMs": 154.074,
+          "orderMs": 3.38,
+          "commitWaitMs": 1828.512,
+          "commitMs": 1985.967
+        },
+        {
+          "action": "reject",
+          "transactionId": "4cf82741707de312d3c621d1b80845ca05bf8c54f625c708c54402dcedfc932d",
+          "block": 46,
+          "status": "VALID",
+          "endorseMs": 112.09,
+          "orderMs": 2.325,
+          "commitWaitMs": 954.939,
+          "commitMs": 1069.355,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "bddec79802fdecb3e0ea2d220f8246beb7269d648d726226e6ef8913b62942ea",
+          "block": 47,
+          "status": "VALID",
+          "endorseMs": 223.183,
+          "orderMs": 2.235,
+          "commitWaitMs": 1392.172,
+          "commitMs": 1617.591,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "4f81c944243ee335aaea49d0f116808c05964b8d9e1f67d401c8bb67af9424c3",
+          "block": 48,
+          "status": "VALID",
+          "endorseMs": 115.339,
+          "orderMs": 1.791,
+          "commitWaitMs": 1759.485,
+          "commitMs": 1876.616
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-304",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "89c9afeebe4639e27fd1314279848e70d10654ad9dd138d5324a7fd45f117e53",
+        "sealDigest": "255b54be710fdc86dd653791db41783d27434234c7aeae03862d4824dee85453",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:51.2111351Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:52.6336808Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:54.653473Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:56.663183Z"
+          }
+        ],
+        "checklistHash": "119a55b2b02212b94b4e1d4dd7b640a2e27ba5573b6a949ef015210d41a715e8",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-304",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "89c9afeebe4639e27fd1314279848e70d10654ad9dd138d5324a7fd45f117e53",
+        "sealDigest": "255b54be710fdc86dd653791db41783d27434234c7aeae03862d4824dee85453",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "cb61db2784b3a967d822c035e41c52dd9399c6c36146a79bca24b17724876f65",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:51.2111351Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:52.6336808Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:54.653473Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:45:56.663183Z"
+          }
+        ],
+        "checklistHash": "119a55b2b02212b94b4e1d4dd7b640a2e27ba5573b6a949ef015210d41a715e8",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "525c63d375608c69daedf27a804ecd6ec8cd57c7173763b71671393fda64dbd6",
+          "assertedAt": "2026-12-04T17:45:49.5979686Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "d9eb8e5e908647c3acb4db3fb42202295033ef48f8b91721e172ec4e2806b202",
+          "assertedAt": "2026-12-04T17:45:51.2111351Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "03d25e6634c6fe7ec02da3571c1be4f07f17a0b192d38c07c968c8e61d9f0b55",
+          "assertedAt": "2026-12-04T17:45:52.6336808Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "f06b4c843de047e0d1896c555510dfbe782be603d2c652aa82897fe33287e835",
+          "assertedAt": "2026-12-04T17:45:54.653473Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "2f894276932b841a2d855869a20e20d3c6e4737b4ab46e6b14a06649a72c12a5",
+          "assertedAt": "2026-12-04T17:45:56.663183Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "67c93787ec853571f375a382b476f2e01a5bc545b4450be616a0ade8664344cf",
+          "assertedAt": "2026-12-04T17:45:59.3003533Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "119a55b2b02212b94b4e1d4dd7b640a2e27ba5573b6a949ef015210d41a715e8"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "e345065ccf1a6a021f3be12628be2f379c6c26ac7106840582158c8e1b6d3c60",
+          "assertedAt": "2026-12-04T17:46:01.2233135Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "119a55b2b02212b94b4e1d4dd7b640a2e27ba5573b6a949ef015210d41a715e8"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "319724005d0098bcdb57c54e9f014bd6febe94d23914f7b5a4b609680420a815",
+          "assertedAt": "2026-12-04T17:46:02.7143136Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "4cf82741707de312d3c621d1b80845ca05bf8c54f625c708c54402dcedfc932d",
+          "assertedAt": "2026-12-04T17:46:05.6378233Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "bddec79802fdecb3e0ea2d220f8246beb7269d648d726226e6ef8913b62942ea",
+          "assertedAt": "2026-12-04T17:46:07.1053904Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "4f81c944243ee335aaea49d0f116808c05964b8d9e1f67d401c8bb67af9424c3",
+          "assertedAt": "2026-12-04T17:46:08.8584847Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-305",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "299927435f536de53304fb4b336e39b4c213d316deb8fa967c959906fff6baae",
+          "block": 49,
+          "status": "VALID",
+          "endorseMs": 212.906,
+          "orderMs": 3.36,
+          "commitWaitMs": 1966.825,
+          "commitMs": 2183.092
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "998bda0321a217daa829ce24cf4367d8927b232daecea00690e4a2fb990a3f8e",
+          "block": 50,
+          "status": "VALID",
+          "endorseMs": 115.733,
+          "orderMs": 7.895,
+          "commitWaitMs": 1502.993,
+          "commitMs": 1626.623
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "7e195284111d825c9325c9f7b2767969266b0fff78df926242a2df3688029b3e",
+          "block": 51,
+          "status": "VALID",
+          "endorseMs": 213.498,
+          "orderMs": 5.146,
+          "commitWaitMs": 1774.182,
+          "commitMs": 1992.827
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "5d74cbcd70f89bc63fb8d5cbe97dec2b7bacf4dd4262edde133b6159abf9810a",
+          "block": 52,
+          "status": "VALID",
+          "endorseMs": 226.407,
+          "orderMs": 2.582,
+          "commitWaitMs": 1760.298,
+          "commitMs": 1989.288
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "a6569ffcf737abfc4acd7506b6417577754a3a795b2b9afc436afac5d1cfe41d",
+          "block": 53,
+          "status": "VALID",
+          "endorseMs": 162.858,
+          "orderMs": 2.409,
+          "commitWaitMs": 1813.932,
+          "commitMs": 1979.2
+        },
+        {
+          "action": "finalize",
+          "transactionId": "ad06cd92490174c19cd540fe08317be28a6df6ba939db5d5ff1abc90300552d4",
+          "block": 54,
+          "status": "VALID",
+          "endorseMs": 231.151,
+          "orderMs": 1.777,
+          "commitWaitMs": 1122.226,
+          "commitMs": 1355.155
+        },
+        {
+          "action": "approve",
+          "transactionId": "d8974f727879d5e6124d260dbecfd2c797979072eefed865ee165473d543cff5",
+          "block": 55,
+          "status": "VALID",
+          "endorseMs": 135.567,
+          "orderMs": 2.33,
+          "commitWaitMs": 1660.9,
+          "commitMs": 1798.798
+        },
+        {
+          "action": "propose",
+          "transactionId": "4719a0132b36e28e4ea7b07efb68e7285c517b24dfff7d1ac5fdde78c1d5ed54",
+          "block": 56,
+          "status": "VALID",
+          "endorseMs": 210.361,
+          "orderMs": 3.925,
+          "commitWaitMs": 1765.996,
+          "commitMs": 1980.282
+        },
+        {
+          "action": "reject",
+          "transactionId": "dbfb92d022b42c0483e25d63409d40fc97c226396113698f4fd61cb117f133a2",
+          "block": 57,
+          "status": "VALID",
+          "endorseMs": 480.538,
+          "orderMs": 2.184,
+          "commitWaitMs": 551.957,
+          "commitMs": 1034.679,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "90b365b41f0dd51fc0f38160f5eab3eb53c2a9d961a5404eb2480a2f14b23bc8",
+          "block": 58,
+          "status": "VALID",
+          "endorseMs": 265.247,
+          "orderMs": 1.806,
+          "commitWaitMs": 1402.472,
+          "commitMs": 1669.526,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "caf0e1101d0add944e43e06498e1cccaeb0b9f3abc8b8d9182ac916889eceabc",
+          "block": 59,
+          "status": "VALID",
+          "endorseMs": 213.188,
+          "orderMs": 6.511,
+          "commitWaitMs": 1517.799,
+          "commitMs": 1737.499
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-305",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "b0f27d218ebe3f443016133378949118a955495fd9f750378030d8c2627886fe",
+        "sealDigest": "c58ef74f04cf33536baaf5e4dc9f25d1e03fc41c1af13eba94c3d706961c6edb",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:15.1419945Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:16.7942494Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:18.8130245Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:20.8292885Z"
+          }
+        ],
+        "checklistHash": "9fb65ae13ca66143cc0ad851e07ca09279007f2d4c255d9266e693db056bcdd9",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-305",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "b0f27d218ebe3f443016133378949118a955495fd9f750378030d8c2627886fe",
+        "sealDigest": "c58ef74f04cf33536baaf5e4dc9f25d1e03fc41c1af13eba94c3d706961c6edb",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "218455c73a967333c97ef73dcf58493569d40d2f0b6d66c77a4d7a90ae26aeb4",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:15.1419945Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:16.7942494Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:18.8130245Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:20.8292885Z"
+          }
+        ],
+        "checklistHash": "9fb65ae13ca66143cc0ad851e07ca09279007f2d4c255d9266e693db056bcdd9",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "299927435f536de53304fb4b336e39b4c213d316deb8fa967c959906fff6baae",
+          "assertedAt": "2026-12-04T17:46:12.5701933Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "998bda0321a217daa829ce24cf4367d8927b232daecea00690e4a2fb990a3f8e",
+          "assertedAt": "2026-12-04T17:46:15.1419945Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "7e195284111d825c9325c9f7b2767969266b0fff78df926242a2df3688029b3e",
+          "assertedAt": "2026-12-04T17:46:16.7942494Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "5d74cbcd70f89bc63fb8d5cbe97dec2b7bacf4dd4262edde133b6159abf9810a",
+          "assertedAt": "2026-12-04T17:46:18.8130245Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "a6569ffcf737abfc4acd7506b6417577754a3a795b2b9afc436afac5d1cfe41d",
+          "assertedAt": "2026-12-04T17:46:20.8292885Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "ad06cd92490174c19cd540fe08317be28a6df6ba939db5d5ff1abc90300552d4",
+          "assertedAt": "2026-12-04T17:46:23.4890259Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "9fb65ae13ca66143cc0ad851e07ca09279007f2d4c255d9266e693db056bcdd9"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "d8974f727879d5e6124d260dbecfd2c797979072eefed865ee165473d543cff5",
+          "assertedAt": "2026-12-04T17:46:25.0694944Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "9fb65ae13ca66143cc0ad851e07ca09279007f2d4c255d9266e693db056bcdd9"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "4719a0132b36e28e4ea7b07efb68e7285c517b24dfff7d1ac5fdde78c1d5ed54",
+          "assertedAt": "2026-12-04T17:46:26.8989535Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "dbfb92d022b42c0483e25d63409d40fc97c226396113698f4fd61cb117f133a2",
+          "assertedAt": "2026-12-04T17:46:29.8625315Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "90b365b41f0dd51fc0f38160f5eab3eb53c2a9d961a5404eb2480a2f14b23bc8",
+          "assertedAt": "2026-12-04T17:46:31.2667233Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "caf0e1101d0add944e43e06498e1cccaeb0b9f3abc8b8d9182ac916889eceabc",
+          "assertedAt": "2026-12-04T17:46:33.2269561Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-306",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "45bcd85255f2f7e12bd1d42b14571dc4e5efc1181d654df3b0dbc6300e8a7baa",
+          "block": 60,
+          "status": "VALID",
+          "endorseMs": 201.597,
+          "orderMs": 6.268,
+          "commitWaitMs": 1848.116,
+          "commitMs": 2055.982
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "28df80fa846935c7b29fd1e425f246d0999872082c10df8d79d609984013adbb",
+          "block": 61,
+          "status": "VALID",
+          "endorseMs": 287.533,
+          "orderMs": 2.702,
+          "commitWaitMs": 319.371,
+          "commitMs": 609.607
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "69e4af2426de45f92cb38b2d28c04e61854ee7b8265a3f0265d965dc2c7230f6",
+          "block": 62,
+          "status": "VALID",
+          "endorseMs": 197.057,
+          "orderMs": 2.288,
+          "commitWaitMs": 1784.486,
+          "commitMs": 1983.832
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "9583412b8473fae54b6e23311a85075b4f06d1a53706d668a7e12de681d060de",
+          "block": 63,
+          "status": "VALID",
+          "endorseMs": 202.153,
+          "orderMs": 3.467,
+          "commitWaitMs": 1792.46,
+          "commitMs": 1998.081
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "8fba09d38f3f9ebb98cb205ff487e29d68a28a772562fcf297fc71b0b72a705e",
+          "block": 64,
+          "status": "VALID",
+          "endorseMs": 86.484,
+          "orderMs": 2.864,
+          "commitWaitMs": 1897.366,
+          "commitMs": 1986.715
+        },
+        {
+          "action": "finalize",
+          "transactionId": "61fdaf2dfb1018f4a9cceaf4e4e698b08d9459284debd580c05f5936b447a787",
+          "block": 65,
+          "status": "VALID",
+          "endorseMs": 215.963,
+          "orderMs": 2.467,
+          "commitWaitMs": 1100.593,
+          "commitMs": 1319.023
+        },
+        {
+          "action": "approve",
+          "transactionId": "4c9dfd57c6b91974deb9bca896ec1e9f069f1446ca4dfbca384c9291b244ae3c",
+          "block": 66,
+          "status": "VALID",
+          "endorseMs": 227.332,
+          "orderMs": 1.635,
+          "commitWaitMs": 1517.149,
+          "commitMs": 1746.117
+        },
+        {
+          "action": "propose",
+          "transactionId": "36bcdc9e227f7939f3dfc390bb55eadcb485d7a59741331017e3a5717b75181c",
+          "block": 67,
+          "status": "VALID",
+          "endorseMs": 139.807,
+          "orderMs": 1.887,
+          "commitWaitMs": 1839.781,
+          "commitMs": 1981.476
+        },
+        {
+          "action": "reject",
+          "transactionId": "1c245aad9e9df799cffb943a8d978ca1ec2e3532fa739d6ab136d59faf6135de",
+          "block": 68,
+          "status": "VALID",
+          "endorseMs": 155.567,
+          "orderMs": 4.246,
+          "commitWaitMs": 1099.5,
+          "commitMs": 1259.313,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "80178a2c059dd46e304b9f4a3a9bfcf5ea2697631d76fd890b6c986f1b6c6fa4",
+          "block": 69,
+          "status": "VALID",
+          "endorseMs": 88.186,
+          "orderMs": 3.283,
+          "commitWaitMs": 1464.924,
+          "commitMs": 1556.394,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "cd44ac53322104c6f0a177aab4db8ff8b96b1e96f950e8a4dcc8a63f4e27e46f",
+          "block": 70,
+          "status": "VALID",
+          "endorseMs": 205.137,
+          "orderMs": 6.427,
+          "commitWaitMs": 1534.669,
+          "commitMs": 1746.233
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-306",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "dac01bc1cd8e5c3b3dd9e4397d07c0beb482cfca99ad84ea12b0b3ac0667fc55",
+        "sealDigest": "5b2be0b8996d87a67d3b9903dca3450fc3ccd6b9b4afc294adb191dc262bcb37",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:40.3607009Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:40.9958586Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:43.0060527Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:45.0297327Z"
+          }
+        ],
+        "checklistHash": "ff0b5cf21768f67e13a085ef219f1f1aca86e94c4dc55fe05e102273b43a7dfd",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-306",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "dac01bc1cd8e5c3b3dd9e4397d07c0beb482cfca99ad84ea12b0b3ac0667fc55",
+        "sealDigest": "5b2be0b8996d87a67d3b9903dca3450fc3ccd6b9b4afc294adb191dc262bcb37",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "97a8924e759c75e5a1afb07b5a906f82fddd3cba95a42951f596d0d3155276b4",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:40.3607009Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:40.9958586Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:43.0060527Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:46:45.0297327Z"
+          }
+        ],
+        "checklistHash": "ff0b5cf21768f67e13a085ef219f1f1aca86e94c4dc55fe05e102273b43a7dfd",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "45bcd85255f2f7e12bd1d42b14571dc4e5efc1181d654df3b0dbc6300e8a7baa",
+          "assertedAt": "2026-12-04T17:46:36.9013016Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "28df80fa846935c7b29fd1e425f246d0999872082c10df8d79d609984013adbb",
+          "assertedAt": "2026-12-04T17:46:40.3607009Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "69e4af2426de45f92cb38b2d28c04e61854ee7b8265a3f0265d965dc2c7230f6",
+          "assertedAt": "2026-12-04T17:46:40.9958586Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "9583412b8473fae54b6e23311a85075b4f06d1a53706d668a7e12de681d060de",
+          "assertedAt": "2026-12-04T17:46:43.0060527Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "8fba09d38f3f9ebb98cb205ff487e29d68a28a772562fcf297fc71b0b72a705e",
+          "assertedAt": "2026-12-04T17:46:45.0297327Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "61fdaf2dfb1018f4a9cceaf4e4e698b08d9459284debd580c05f5936b447a787",
+          "assertedAt": "2026-12-04T17:46:47.7157126Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "ff0b5cf21768f67e13a085ef219f1f1aca86e94c4dc55fe05e102273b43a7dfd"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "4c9dfd57c6b91974deb9bca896ec1e9f069f1446ca4dfbca384c9291b244ae3c",
+          "assertedAt": "2026-12-04T17:46:49.30064Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "ff0b5cf21768f67e13a085ef219f1f1aca86e94c4dc55fe05e102273b43a7dfd"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "36bcdc9e227f7939f3dfc390bb55eadcb485d7a59741331017e3a5717b75181c",
+          "assertedAt": "2026-12-04T17:46:51.0721326Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "1c245aad9e9df799cffb943a8d978ca1ec2e3532fa739d6ab136d59faf6135de",
+          "assertedAt": "2026-12-04T17:46:53.8097379Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "80178a2c059dd46e304b9f4a3a9bfcf5ea2697631d76fd890b6c986f1b6c6fa4",
+          "assertedAt": "2026-12-04T17:46:55.522113Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "cd44ac53322104c6f0a177aab4db8ff8b96b1e96f950e8a4dcc8a63f4e27e46f",
+          "assertedAt": "2026-12-04T17:46:57.3530399Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-307",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "cf5929b7dbc563727ca733bd2720aaa750a2370592c27b223509a668a2443780",
+          "block": 71,
+          "status": "VALID",
+          "endorseMs": 242.803,
+          "orderMs": 5.216,
+          "commitWaitMs": 304.455,
+          "commitMs": 552.475
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "ea343a0dea81a697403a5d02043b6b336ce8aacb9fca24679730cb4305df5ee4",
+          "block": 72,
+          "status": "VALID",
+          "endorseMs": 228.456,
+          "orderMs": 2.258,
+          "commitWaitMs": 1165.857,
+          "commitMs": 1396.572
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "af9bf44a16327ee478fb38003f732f5c34a8bc84e96a0c441500b4266d0426cb",
+          "block": 73,
+          "status": "VALID",
+          "endorseMs": 165.492,
+          "orderMs": 7.598,
+          "commitWaitMs": 1797.637,
+          "commitMs": 1970.728
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "aff8f0af19e489335697baed7cdc6bfd209f0ca1651c5a65b6c165ed53893251",
+          "block": 74,
+          "status": "VALID",
+          "endorseMs": 166.335,
+          "orderMs": 3.631,
+          "commitWaitMs": 1827.469,
+          "commitMs": 1997.435
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "c9fb5adc2e2984e13749604af4b9e7ad1aa2663ce83018616e7bbe1a4aa18dc8",
+          "block": 75,
+          "status": "VALID",
+          "endorseMs": 181.01,
+          "orderMs": 2.125,
+          "commitWaitMs": 1798.098,
+          "commitMs": 1981.234
+        },
+        {
+          "action": "finalize",
+          "transactionId": "09881afaaa1a9466aa52efe8b93e33576b26c0be23a8313771d9d1cacf4535d3",
+          "block": 76,
+          "status": "VALID",
+          "endorseMs": 193.866,
+          "orderMs": 2.557,
+          "commitWaitMs": 1056.862,
+          "commitMs": 1253.286
+        },
+        {
+          "action": "approve",
+          "transactionId": "587be3355203841e735c9fafa98ebd3c3e96a75555292fe4e31f5684e2a1fbc9",
+          "block": 77,
+          "status": "VALID",
+          "endorseMs": 191.083,
+          "orderMs": 1.973,
+          "commitWaitMs": 1552.695,
+          "commitMs": 1745.752
+        },
+        {
+          "action": "propose",
+          "transactionId": "6a4b21fcc8210c3483eefbe508bfe4db3e6f1b59984d9ad3b7f9f9d3e89eb1c7",
+          "block": 78,
+          "status": "VALID",
+          "endorseMs": 157.141,
+          "orderMs": 3.279,
+          "commitWaitMs": 1822.976,
+          "commitMs": 1983.397
+        },
+        {
+          "action": "reject",
+          "transactionId": "efa32a10522b4ee07098442802af218bf30e97643de40565ba0d2c219b17963f",
+          "block": 79,
+          "status": "VALID",
+          "endorseMs": 323.26,
+          "orderMs": 3.041,
+          "commitWaitMs": 1099.792,
+          "commitMs": 1426.094,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "d25517a76652f08961a0f8d80175875dad40fa0e2cc5cd2cdd508d03401517fc",
+          "block": 80,
+          "status": "VALID",
+          "endorseMs": 110.425,
+          "orderMs": 3.998,
+          "commitWaitMs": 1543.903,
+          "commitMs": 1658.328,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "fbee4e5f0267b4282c98930ce932d1f57872e75c7be0122a18f4a8a14a86b4e7",
+          "block": 81,
+          "status": "VALID",
+          "endorseMs": 125.123,
+          "orderMs": 2.187,
+          "commitWaitMs": 1722.627,
+          "commitMs": 1849.938
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-307",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "13d4381ddaa58dbd9e3e675105a79e7f7450a16cfba1b8b61bd052a0956650a0",
+        "sealDigest": "ee916a8b38304b42f74e182d8dd85aaeb50edcf09819d18c8e101a386c55ec78",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:01.7366224Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:03.165594Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:05.1647364Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:07.19577Z"
+          }
+        ],
+        "checklistHash": "0e2f2b51d7f5a194c0ecec2dca7d247cde2e24195c4276bef0270100626e408b",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-307",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "13d4381ddaa58dbd9e3e675105a79e7f7450a16cfba1b8b61bd052a0956650a0",
+        "sealDigest": "ee916a8b38304b42f74e182d8dd85aaeb50edcf09819d18c8e101a386c55ec78",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "7a2e1b76a186ac3c1424f8dc73e58189c01134ded54698f8242b3be90cbf6954",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:01.7366224Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:03.165594Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:05.1647364Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:07.19577Z"
+          }
+        ],
+        "checklistHash": "0e2f2b51d7f5a194c0ecec2dca7d247cde2e24195c4276bef0270100626e408b",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "cf5929b7dbc563727ca733bd2720aaa750a2370592c27b223509a668a2443780",
+          "assertedAt": "2026-12-04T17:47:00.5589269Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "ea343a0dea81a697403a5d02043b6b336ce8aacb9fca24679730cb4305df5ee4",
+          "assertedAt": "2026-12-04T17:47:01.7366224Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "af9bf44a16327ee478fb38003f732f5c34a8bc84e96a0c441500b4266d0426cb",
+          "assertedAt": "2026-12-04T17:47:03.165594Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "aff8f0af19e489335697baed7cdc6bfd209f0ca1651c5a65b6c165ed53893251",
+          "assertedAt": "2026-12-04T17:47:05.1647364Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "c9fb5adc2e2984e13749604af4b9e7ad1aa2663ce83018616e7bbe1a4aa18dc8",
+          "assertedAt": "2026-12-04T17:47:07.19577Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "09881afaaa1a9466aa52efe8b93e33576b26c0be23a8313771d9d1cacf4535d3",
+          "assertedAt": "2026-12-04T17:47:09.9499631Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "0e2f2b51d7f5a194c0ecec2dca7d247cde2e24195c4276bef0270100626e408b"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "587be3355203841e735c9fafa98ebd3c3e96a75555292fe4e31f5684e2a1fbc9",
+          "assertedAt": "2026-12-04T17:47:11.4850096Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "0e2f2b51d7f5a194c0ecec2dca7d247cde2e24195c4276bef0270100626e408b"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "6a4b21fcc8210c3483eefbe508bfe4db3e6f1b59984d9ad3b7f9f9d3e89eb1c7",
+          "assertedAt": "2026-12-04T17:47:13.2568511Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "efa32a10522b4ee07098442802af218bf30e97643de40565ba0d2c219b17963f",
+          "assertedAt": "2026-12-04T17:47:15.8269472Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "d25517a76652f08961a0f8d80175875dad40fa0e2cc5cd2cdd508d03401517fc",
+          "assertedAt": "2026-12-04T17:47:17.6057317Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "fbee4e5f0267b4282c98930ce932d1f57872e75c7be0122a18f4a8a14a86b4e7",
+          "assertedAt": "2026-12-04T17:47:19.432677Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-308",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "8cd8e635ce7b313e43215d3f37ae4a8fe4b36fab371533eb9864f15752c0447c",
+          "block": 82,
+          "status": "VALID",
+          "endorseMs": 90.399,
+          "orderMs": 2.152,
+          "commitWaitMs": 52.951,
+          "commitMs": 145.502
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "b82d5a5daccd8d4ea4e394ddbadd6883e638e64047ca1e90e08f9613e3a84b96",
+          "block": 83,
+          "status": "VALID",
+          "endorseMs": 138.052,
+          "orderMs": 5.009,
+          "commitWaitMs": 1253.511,
+          "commitMs": 1396.573
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "8cbedbfb5b49c12c71413818ca2d574e3329790fe93b010c718b03bdd952f233",
+          "block": 84,
+          "status": "VALID",
+          "endorseMs": 154.246,
+          "orderMs": 1.779,
+          "commitWaitMs": 1827.865,
+          "commitMs": 1983.891
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "9374dd2fc9802d9bdb1d8e1048d257b5e4c912730cb219d0679d2356209c0e73",
+          "block": 85,
+          "status": "VALID",
+          "endorseMs": 205.84,
+          "orderMs": 3.029,
+          "commitWaitMs": 1777.84,
+          "commitMs": 1986.71
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "8b8d268566f8bd61f0f19434ec198a55ccc996e026517deb56fc7b5d69970189",
+          "block": 86,
+          "status": "VALID",
+          "endorseMs": 203.471,
+          "orderMs": 2.116,
+          "commitWaitMs": 1782.518,
+          "commitMs": 1988.106
+        },
+        {
+          "action": "finalize",
+          "transactionId": "053bb90e14ae0e0956c5710f39fcc47c7ab1bcf1297cf4f4cecb675672437b6c",
+          "block": 87,
+          "status": "VALID",
+          "endorseMs": 161.622,
+          "orderMs": 2.174,
+          "commitWaitMs": 1209.091,
+          "commitMs": 1372.887
+        },
+        {
+          "action": "approve",
+          "transactionId": "bd4e99b308161fdad2400d9afa2215c0f25679b9f6dbfcc6273e4b5b04fc592e",
+          "block": 88,
+          "status": "VALID",
+          "endorseMs": 185.262,
+          "orderMs": 2.23,
+          "commitWaitMs": 1588.53,
+          "commitMs": 1776.023
+        },
+        {
+          "action": "propose",
+          "transactionId": "d83521b5d6ed6922196596b4bdaaff21b0741ac50f04d5f8b2deef5b6770b46b",
+          "block": 89,
+          "status": "VALID",
+          "endorseMs": 192.563,
+          "orderMs": 1.65,
+          "commitWaitMs": 1792.308,
+          "commitMs": 1986.522
+        },
+        {
+          "action": "reject",
+          "transactionId": "de4d162c6693a99406969d07245d0b87bb143043a9f00c9d2caba1389ff5a496",
+          "block": 90,
+          "status": "VALID",
+          "endorseMs": 197.731,
+          "orderMs": 2.02,
+          "commitWaitMs": 1047.484,
+          "commitMs": 1247.237,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "fdbbf87a0eb5e19b8d7316a55254829fc91fceb914d19b8a55b49a4f5db814cb",
+          "block": 91,
+          "status": "VALID",
+          "endorseMs": 318.067,
+          "orderMs": 1.937,
+          "commitWaitMs": 1386.123,
+          "commitMs": 1706.128,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "f3c58ab84a01cfe971a10738331dc0ba30f75dd48a4585ea4ae22326e550d741",
+          "block": 92,
+          "status": "VALID",
+          "endorseMs": 181.388,
+          "orderMs": 3.65,
+          "commitWaitMs": 1564.258,
+          "commitMs": 1749.297
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-308",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "4aafe35809d85cc8ac21f042c6348469a70918de602deb3b1cdf63baff60034a",
+        "sealDigest": "3a8ea51588c0aa695db4bd8006e09f2340585265f57287e1f13c594d301d7ab0",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:23.9260871Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:25.3490137Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:27.3569448Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:29.3718867Z"
+          }
+        ],
+        "checklistHash": "c1a1d354457242b78fbeb4e0bc6af15570d3d3b0becb4541c8a6a3de364cff52",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-308",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "4aafe35809d85cc8ac21f042c6348469a70918de602deb3b1cdf63baff60034a",
+        "sealDigest": "3a8ea51588c0aa695db4bd8006e09f2340585265f57287e1f13c594d301d7ab0",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "2cddd13d2c6f4d01ffae0650867daa15213e66133b9017f8e4991987347eb170",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:23.9260871Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:25.3490137Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:27.3569448Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:29.3718867Z"
+          }
+        ],
+        "checklistHash": "c1a1d354457242b78fbeb4e0bc6af15570d3d3b0becb4541c8a6a3de364cff52",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "8cd8e635ce7b313e43215d3f37ae4a8fe4b36fab371533eb9864f15752c0447c",
+          "assertedAt": "2026-12-04T17:47:23.15065Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "b82d5a5daccd8d4ea4e394ddbadd6883e638e64047ca1e90e08f9613e3a84b96",
+          "assertedAt": "2026-12-04T17:47:23.9260871Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "8cbedbfb5b49c12c71413818ca2d574e3329790fe93b010c718b03bdd952f233",
+          "assertedAt": "2026-12-04T17:47:25.3490137Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "9374dd2fc9802d9bdb1d8e1048d257b5e4c912730cb219d0679d2356209c0e73",
+          "assertedAt": "2026-12-04T17:47:27.3569448Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "8b8d268566f8bd61f0f19434ec198a55ccc996e026517deb56fc7b5d69970189",
+          "assertedAt": "2026-12-04T17:47:29.3718867Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "053bb90e14ae0e0956c5710f39fcc47c7ab1bcf1297cf4f4cecb675672437b6c",
+          "assertedAt": "2026-12-04T17:47:31.9988456Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "c1a1d354457242b78fbeb4e0bc6af15570d3d3b0becb4541c8a6a3de364cff52"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "bd4e99b308161fdad2400d9afa2215c0f25679b9f6dbfcc6273e4b5b04fc592e",
+          "assertedAt": "2026-12-04T17:47:33.6133824Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "c1a1d354457242b78fbeb4e0bc6af15570d3d3b0becb4541c8a6a3de364cff52"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "d83521b5d6ed6922196596b4bdaaff21b0741ac50f04d5f8b2deef5b6770b46b",
+          "assertedAt": "2026-12-04T17:47:35.4211362Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "de4d162c6693a99406969d07245d0b87bb143043a9f00c9d2caba1389ff5a496",
+          "assertedAt": "2026-12-04T17:47:38.1691648Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "fdbbf87a0eb5e19b8d7316a55254829fc91fceb914d19b8a55b49a4f5db814cb",
+          "assertedAt": "2026-12-04T17:47:39.7244628Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "f3c58ab84a01cfe971a10738331dc0ba30f75dd48a4585ea4ae22326e550d741",
+          "assertedAt": "2026-12-04T17:47:41.7003174Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-309",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "5ae23074786ab3716386b482ddd0ad5b4cb7ffe95c5a582e77dc080ea3a1cd39",
+          "block": 93,
+          "status": "VALID",
+          "endorseMs": 154.17,
+          "orderMs": 1.69,
+          "commitWaitMs": 1893.982,
+          "commitMs": 2049.843
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "9b9132edd03cb24aa3408773a7e68f07e703a7796a414c8cad00834f4cbf91bc",
+          "block": 94,
+          "status": "VALID",
+          "endorseMs": 147.623,
+          "orderMs": 1.625,
+          "commitWaitMs": 1232.821,
+          "commitMs": 1382.069
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "8189f6326ccfcb6d54062d945171ae7589f05623f13dd24209e81131bc94d7b9",
+          "block": 95,
+          "status": "VALID",
+          "endorseMs": 172.934,
+          "orderMs": 2.117,
+          "commitWaitMs": 1820.689,
+          "commitMs": 1995.741
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "658ed30e9b83d4f211ddfcac6d8619962f7db55210f5632e8a07f762915c31e4",
+          "block": 96,
+          "status": "VALID",
+          "endorseMs": 171.298,
+          "orderMs": 2.776,
+          "commitWaitMs": 1796.47,
+          "commitMs": 1970.544
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "d0a680b0c3e9d9d1de1e3424a2838a215ff73ceef450e1483055406c8ffab27e",
+          "block": 97,
+          "status": "VALID",
+          "endorseMs": 206.713,
+          "orderMs": 3.581,
+          "commitWaitMs": 1787.192,
+          "commitMs": 1997.487
+        },
+        {
+          "action": "finalize",
+          "transactionId": "03ee18c76fd690bf93deec93fe65a2eef4dc2940f345b45b5d20390bee1770c5",
+          "block": 98,
+          "status": "VALID",
+          "endorseMs": 94.9,
+          "orderMs": 2.917,
+          "commitWaitMs": 1205.371,
+          "commitMs": 1303.188
+        },
+        {
+          "action": "approve",
+          "transactionId": "c5065e21192e17f5ceb1b30845d2d913e120a546e1864e8d6fee78ae95aba1ca",
+          "block": 99,
+          "status": "VALID",
+          "endorseMs": 210.028,
+          "orderMs": 2.102,
+          "commitWaitMs": 1650.747,
+          "commitMs": 1862.878
+        },
+        {
+          "action": "propose",
+          "transactionId": "20925297b225d35cd6c539c0289714f899ca031f0d074dacafb837cf59eced8e",
+          "block": 100,
+          "status": "VALID",
+          "endorseMs": 180.039,
+          "orderMs": 2.17,
+          "commitWaitMs": 1809.638,
+          "commitMs": 1991.849
+        },
+        {
+          "action": "reject",
+          "transactionId": "0c876520c0ad4c5e2172057d4f0b4f3e1fe248c1e2ed202214439bac80153b63",
+          "block": 101,
+          "status": "VALID",
+          "endorseMs": 144.036,
+          "orderMs": 2.377,
+          "commitWaitMs": 1433.219,
+          "commitMs": 1579.633,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "96c89a2ce78ae4dd20ab42ffc477a8bc8bf7d7d0f02a4403b1cd0271e0ba54e9",
+          "block": 102,
+          "status": "VALID",
+          "endorseMs": 183.752,
+          "orderMs": 4.618,
+          "commitWaitMs": 1369.336,
+          "commitMs": 1557.708,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "5e4e3a2340193aab96a9bef9d5b074d231ce095f46c20b34842a620fced29b73",
+          "block": 103,
+          "status": "VALID",
+          "endorseMs": 284.93,
+          "orderMs": 2.136,
+          "commitWaitMs": 1461.928,
+          "commitMs": 1748.995
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-309",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "700f7d6e1e8d8503bc6b93d7e7cba5cebd19656408e49c8a83378834335bcaeb",
+        "sealDigest": "d6dda4f4b99106e6492593b70bd37daa5018bb212d64efe0d1d4c464ce755f0d",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:48.0927367Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:49.5022524Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:51.5337821Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:53.5298399Z"
+          }
+        ],
+        "checklistHash": "23babd592852d3325adea0873f1104673478f784a2ce7fcc6f0f27a154aee053",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-309",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "700f7d6e1e8d8503bc6b93d7e7cba5cebd19656408e49c8a83378834335bcaeb",
+        "sealDigest": "d6dda4f4b99106e6492593b70bd37daa5018bb212d64efe0d1d4c464ce755f0d",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "e51c7c843aae81718525d3d7859417df0481012d449bc547a23beea8140de9fa",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:48.0927367Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:49.5022524Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:51.5337821Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:47:53.5298399Z"
+          }
+        ],
+        "checklistHash": "23babd592852d3325adea0873f1104673478f784a2ce7fcc6f0f27a154aee053",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "5ae23074786ab3716386b482ddd0ad5b4cb7ffe95c5a582e77dc080ea3a1cd39",
+          "assertedAt": "2026-12-04T17:47:45.4123137Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "9b9132edd03cb24aa3408773a7e68f07e703a7796a414c8cad00834f4cbf91bc",
+          "assertedAt": "2026-12-04T17:47:48.0927367Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "8189f6326ccfcb6d54062d945171ae7589f05623f13dd24209e81131bc94d7b9",
+          "assertedAt": "2026-12-04T17:47:49.5022524Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "658ed30e9b83d4f211ddfcac6d8619962f7db55210f5632e8a07f762915c31e4",
+          "assertedAt": "2026-12-04T17:47:51.5337821Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "d0a680b0c3e9d9d1de1e3424a2838a215ff73ceef450e1483055406c8ffab27e",
+          "assertedAt": "2026-12-04T17:47:53.5298399Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "03ee18c76fd690bf93deec93fe65a2eef4dc2940f345b45b5d20390bee1770c5",
+          "assertedAt": "2026-12-04T17:47:56.240103Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "23babd592852d3325adea0873f1104673478f784a2ce7fcc6f0f27a154aee053"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "c5065e21192e17f5ceb1b30845d2d913e120a546e1864e8d6fee78ae95aba1ca",
+          "assertedAt": "2026-12-04T17:47:57.6929821Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "23babd592852d3325adea0873f1104673478f784a2ce7fcc6f0f27a154aee053"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "20925297b225d35cd6c539c0289714f899ca031f0d074dacafb837cf59eced8e",
+          "assertedAt": "2026-12-04T17:47:59.5842488Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "0c876520c0ad4c5e2172057d4f0b4f3e1fe248c1e2ed202214439bac80153b63",
+          "assertedAt": "2026-12-04T17:48:01.9972141Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "96c89a2ce78ae4dd20ab42ffc477a8bc8bf7d7d0f02a4403b1cd0271e0ba54e9",
+          "assertedAt": "2026-12-04T17:48:04.0320408Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "5e4e3a2340193aab96a9bef9d5b074d231ce095f46c20b34842a620fced29b73",
+          "assertedAt": "2026-12-04T17:48:05.8602458Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    },
+    {
+      "evidenceId": "EVIDENCE-310",
+      "controls": [
+        "incomplete checklist",
+        "wrong sender role",
+        "image hash mismatch"
+      ],
+      "auditControls": [
+        "future acquisition time",
+        "identity without a custody role",
+        "company role issued by the laboratory CA",
+        "read by a non-party organization",
+        "unrelated checklist manifest",
+        "manifest with an unknown field",
+        "different reviewed checklist",
+        "acceptance without the delivered seal",
+        "acceptance after a committed rejection",
+        "contradictory hash-mismatch rejection"
+      ],
+      "reconciled": true,
+      "transactions": [
+        {
+          "action": "register",
+          "transactionId": "b9a6b7a608c48e8abbc3afbee576c8c0be6f31e13a4dbf8cbed6aaa844a96eaa",
+          "block": 104,
+          "status": "VALID",
+          "endorseMs": 74.774,
+          "orderMs": 2.223,
+          "commitWaitMs": 137.89,
+          "commitMs": 214.888
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "89ebec80e1e54cfdc1c78e5cb4771ed7e42a10c8d3d6eb0c0ae3ef5c7858ee91",
+          "block": 105,
+          "status": "VALID",
+          "endorseMs": 101.856,
+          "orderMs": 2.288,
+          "commitWaitMs": 1524.738,
+          "commitMs": 1628.883
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "6c10be79acb4ccd207a7f1dbc435a66212ca173933f2a1ac3d3ea81a2cea29a5",
+          "block": 106,
+          "status": "VALID",
+          "endorseMs": 446.868,
+          "orderMs": 2.649,
+          "commitWaitMs": 1534.645,
+          "commitMs": 1984.163
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "32b675e7961e277577bbeab5ca315fdccfd4108b0529e85593ceefee70b150df",
+          "block": 107,
+          "status": "VALID",
+          "endorseMs": 218.373,
+          "orderMs": 2.959,
+          "commitWaitMs": 1760.032,
+          "commitMs": 1981.365
+        },
+        {
+          "action": "sign-step",
+          "transactionId": "8459634b3fd55d9fd1d572c4d8b9ffb60d8e160c0d90d1d23a53e5051467ffc0",
+          "block": 108,
+          "status": "VALID",
+          "endorseMs": 215.329,
+          "orderMs": 3.972,
+          "commitWaitMs": 1767.349,
+          "commitMs": 1986.651
+        },
+        {
+          "action": "finalize",
+          "transactionId": "900a8eb23e0f2859744052543ff5a94da5a0751f79d6c354ce12d2ef6ba9e6b2",
+          "block": 109,
+          "status": "VALID",
+          "endorseMs": 340.462,
+          "orderMs": 2.719,
+          "commitWaitMs": 917.147,
+          "commitMs": 1260.33
+        },
+        {
+          "action": "approve",
+          "transactionId": "80e5e19c05d4dc4137909d2a61ae9dc0e38a1f265bcfaf258d5a0d06ae729ac4",
+          "block": 110,
+          "status": "VALID",
+          "endorseMs": 135.78,
+          "orderMs": 1.888,
+          "commitWaitMs": 1609.104,
+          "commitMs": 1746.772
+        },
+        {
+          "action": "propose",
+          "transactionId": "3532f76d032b8a0c8204210a093f7b036d545f3b686b67b72bd1d5a3ffb767b3",
+          "block": 111,
+          "status": "VALID",
+          "endorseMs": 138.787,
+          "orderMs": 3.439,
+          "commitWaitMs": 1845.929,
+          "commitMs": 1988.156
+        },
+        {
+          "action": "reject",
+          "transactionId": "b44c2061e6382f13ea4b6f26fc5d9d5bafe0ea02f7bfad40ac26d4a4d638c0ad",
+          "block": 112,
+          "status": "VALID",
+          "endorseMs": 225.17,
+          "orderMs": 3.738,
+          "commitWaitMs": 1101.134,
+          "commitMs": 1330.043,
+          "comparable": false
+        },
+        {
+          "action": "propose",
+          "transactionId": "0d4ecc07ca9ab7bb1c9dda67cd9bd732b9504e434bfb36a79fdb45e33fc809fb",
+          "block": 113,
+          "status": "VALID",
+          "endorseMs": 240.93,
+          "orderMs": 2.247,
+          "commitWaitMs": 1033.27,
+          "commitMs": 1276.448,
+          "comparable": false
+        },
+        {
+          "action": "accept",
+          "transactionId": "76c5a36d4040d3c8ad82548386f984b9dccaa6feaa69c8c88c2c1d7d953763ff",
+          "block": 114,
+          "status": "VALID",
+          "endorseMs": 80.604,
+          "orderMs": 2.903,
+          "commitWaitMs": 1744.174,
+          "commitMs": 1827.682
+        }
+      ],
+      "pending": {
+        "id": "EVIDENCE-310",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "b21b38f03054a3f6d0627c4076772eb245ba7e57f7998ddb2c3bfcf767a11de7",
+        "sealDigest": "ba82ca57376034fa89a5419d036bf0f8f99dfc846345efd8d4044d97bc65730c",
+        "imageHash": "",
+        "seal": "",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:09.9946158Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:11.6524472Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:13.6670103Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:15.6733842Z"
+          }
+        ],
+        "checklistHash": "a72efd9cab18122e6b67ea86b21bd6e99b2af31cc75039fa51db1752618a637c",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org1MSP",
+        "pendingRecipient": "Org2MSP",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "pending",
+        "eventCount": 8
+      },
+      "final": {
+        "id": "EVIDENCE-310",
+        "caseRef": "DEMO-CASE",
+        "sourceDevice": "DEMO-DEVICE",
+        "imageCommitment": "b21b38f03054a3f6d0627c4076772eb245ba7e57f7998ddb2c3bfcf767a11de7",
+        "sealDigest": "ba82ca57376034fa89a5419d036bf0f8f99dfc846345efd8d4044d97bc65730c",
+        "imageHash": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa",
+        "seal": "c4e19ad6aac9fec534f05d9844e6e1756267102d057149a85144608c4d4c6352",
+        "acquiredAt": "2026-01-01T09:00:00Z",
+        "collector": {
+          "organization": "Org1MSP",
+          "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+          "name": "responder",
+          "role": "responder"
+        },
+        "steps": [
+          {
+            "step": "identify-device",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:09.9946158Z"
+          },
+          {
+            "step": "write-protection",
+            "result": "not-applicable",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:11.6524472Z"
+          },
+          {
+            "step": "image-media",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:13.6670103Z"
+          },
+          {
+            "step": "verify-hash",
+            "result": "complete",
+            "actor": {
+              "organization": "Org1MSP",
+              "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+              "name": "responder",
+              "role": "responder"
+            },
+            "recordedAt": "2026-12-04T17:48:15.6733842Z"
+          }
+        ],
+        "checklistHash": "a72efd9cab18122e6b67ea86b21bd6e99b2af31cc75039fa51db1752618a637c",
+        "checklistVersion": "2.0",
+        "currentCustodian": "Org2MSP",
+        "pendingRecipient": "",
+        "parties": [
+          "Org1MSP",
+          "Org2MSP"
+        ],
+        "status": "accepted",
+        "eventCount": 11
+      },
+      "history": [
+        {
+          "sequence": 1,
+          "kind": "registered",
+          "transaction": "b9a6b7a608c48e8abbc3afbee576c8c0be6f31e13a4dbf8cbed6aaa844a96eaa",
+          "assertedAt": "2026-12-04T17:48:09.3951832Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": ""
+        },
+        {
+          "sequence": 2,
+          "kind": "step-signed",
+          "transaction": "89ebec80e1e54cfdc1c78e5cb4771ed7e42a10c8d3d6eb0c0ae3ef5c7858ee91",
+          "assertedAt": "2026-12-04T17:48:09.9946158Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "identify-device"
+        },
+        {
+          "sequence": 3,
+          "kind": "step-signed",
+          "transaction": "6c10be79acb4ccd207a7f1dbc435a66212ca173933f2a1ac3d3ea81a2cea29a5",
+          "assertedAt": "2026-12-04T17:48:11.6524472Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "write-protection"
+        },
+        {
+          "sequence": 4,
+          "kind": "step-signed",
+          "transaction": "32b675e7961e277577bbeab5ca315fdccfd4108b0529e85593ceefee70b150df",
+          "assertedAt": "2026-12-04T17:48:13.6670103Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "image-media"
+        },
+        {
+          "sequence": 5,
+          "kind": "step-signed",
+          "transaction": "8459634b3fd55d9fd1d572c4d8b9ffb60d8e160c0d90d1d23a53e5051467ffc0",
+          "assertedAt": "2026-12-04T17:48:15.6733842Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "verify-hash"
+        },
+        {
+          "sequence": 6,
+          "kind": "checklist-finalized",
+          "transaction": "900a8eb23e0f2859744052543ff5a94da5a0751f79d6c354ce12d2ef6ba9e6b2",
+          "assertedAt": "2026-12-04T17:48:18.4135799Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=responder,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "responder",
+            "role": "responder"
+          },
+          "detail": "a72efd9cab18122e6b67ea86b21bd6e99b2af31cc75039fa51db1752618a637c"
+        },
+        {
+          "sequence": 7,
+          "kind": "checklist-approved",
+          "transaction": "80e5e19c05d4dc4137909d2a61ae9dc0e38a1f265bcfaf258d5a0d06ae729ac4",
+          "assertedAt": "2026-12-04T17:48:19.9377374Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "a72efd9cab18122e6b67ea86b21bd6e99b2af31cc75039fa51db1752618a637c"
+        },
+        {
+          "sequence": 8,
+          "kind": "transfer-proposed",
+          "transaction": "3532f76d032b8a0c8204210a093f7b036d545f3b686b67b72bd1d5a3ffb767b3",
+          "assertedAt": "2026-12-04T17:48:21.7085658Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 9,
+          "kind": "transfer-rejected",
+          "transaction": "b44c2061e6382f13ea4b6f26fc5d9d5bafe0ea02f7bfad40ac26d4a4d638c0ad",
+          "assertedAt": "2026-12-04T17:48:24.3847985Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "reason=hash-mismatch received=eea5485958fc2c61bc3eb1761ae5f3bf995f58a8b47e6baa58ada0697f6a65af"
+        },
+        {
+          "sequence": 10,
+          "kind": "transfer-proposed",
+          "transaction": "0d4ecc07ca9ab7bb1c9dda67cd9bd732b9504e434bfb36a79fdb45e33fc809fb",
+          "assertedAt": "2026-12-04T17:48:26.450781Z",
+          "actor": {
+            "organization": "Org1MSP",
+            "id": "x509::CN=lead,OU=client::CN=ca.org1.example.com,O=org1.example.com,L=San Francisco,ST=California,C=US",
+            "name": "lead",
+            "role": "response-lead"
+          },
+          "detail": "forensic-examination"
+        },
+        {
+          "sequence": 11,
+          "kind": "transfer-accepted",
+          "transaction": "76c5a36d4040d3c8ad82548386f984b9dccaa6feaa69c8c88c2c1d7d953763ff",
+          "assertedAt": "2026-12-04T17:48:27.9219777Z",
+          "actor": {
+            "organization": "Org2MSP",
+            "id": "x509::CN=examiner,OU=client::CN=ca.org2.example.com,O=org2.example.com,L=San Francisco,ST=California,C=US",
+            "name": "examiner",
+            "role": "lab-examiner"
+          },
+          "detail": "1cf72aa480c5d96fd12107b6146210a04a8d7dc100efd77af949a8f450cc08aa"
+        }
+      ]
+    }
+  ]
+}

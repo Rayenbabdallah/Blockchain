@@ -1,0 +1,4 @@
+*.go text eol=lf
+*.py text eol=lf
+*.img -text
+fixtures/checklist.json text eol=lf

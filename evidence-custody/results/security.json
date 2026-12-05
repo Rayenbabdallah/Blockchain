@@ -1,0 +1,184 @@
+{
+  "channels": {
+    "pre": "custody-before",
+    "post": "custody-post"
+  },
+  "runId": "06525DE",
+  "attacks": 11,
+  "resisted": {
+    "pre": 3,
+    "post": 11
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "severity": "High",
+      "finding": "Checklist not bound to the evidence",
+      "attack": "Approve or finalize a checklist that belongs to other evidence",
+      "pre": {
+        "secure": false,
+        "outcome": "committed VALID in block 169",
+        "transaction": "a1e7065fd3d4cb049010989211a60204687e17f19deb2f31c9c2e300a1d99392"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: checklist references differ from the registered evidence"
+      }
+    },
+    {
+      "id": "P07",
+      "severity": "Medium",
+      "finding": "Checklist bytes can be read two ways",
+      "attack": "Submit a checklist with duplicate JSON keys",
+      "pre": {
+        "secure": false,
+        "outcome": "committed VALID in block 175",
+        "transaction": "50afce196ceef8bfec091f9ce9c179db6a02c4e3b4da3c597f7fb9d32171a59c"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: invalid checklist manifest: duplicate manifest field \"evidenceId\""
+      }
+    },
+    {
+      "id": "F04",
+      "severity": "Low",
+      "finding": "Future acquisition time",
+      "attack": "Register an acquisition time in 2099",
+      "pre": {
+        "secure": false,
+        "outcome": "committed VALID in block 176",
+        "transaction": "b7e1e2c4ee6c2a829159699de27cf7cf3c6419c2c4e21a3fe5ca7d43a965df28"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: acquisition time cannot be after registration proposal time"
+      }
+    },
+    {
+      "id": "P01",
+      "severity": "High",
+      "finding": "Failed verification leaves no record",
+      "attack": "Laboratory reports a copy whose hash does not match",
+      "pre": {
+        "secure": false,
+        "outcome": "no ledger record: refused at endorsement: received image hash differs from the registered hash",
+        "historyBefore": 7,
+        "historyAfter": 7
+      },
+      "post": {
+        "secure": true,
+        "outcome": "recorded as transfer-rejected in the custody history",
+        "historyBefore": 8,
+        "historyAfter": 9
+      }
+    },
+    {
+      "id": "P01B",
+      "severity": "Medium",
+      "finding": "Pending transfer cannot be withdrawn",
+      "attack": "Response lead withdraws an unanswered transfer",
+      "pre": {
+        "secure": false,
+        "outcome": "transfer stays pending: refused at endorsement: Function CancelTransfer not found in contract CustodyContract"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "withdrawn; status approved"
+      }
+    },
+    {
+      "id": "P05",
+      "severity": "High",
+      "finding": "Acceptance without the file (oracle problem)",
+      "attack": "Laboratory copies the digest from the ledger and accepts",
+      "pre": {
+        "secure": false,
+        "outcome": "committed VALID in block 198",
+        "transaction": "5938f581df08661642773e688b1f739a0614553ad64688d1df10eac6e02f7b0c",
+        "digestReadableBeforeAcceptance": true
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: the transfer seal does not belong to this evidence",
+        "digestReadableBeforeAcceptance": false
+      }
+    },
+    {
+      "id": "P06",
+      "severity": "Medium",
+      "finding": "Case readable by non-parties",
+      "attack": "Laboratory reads a case before any transfer to it",
+      "pre": {
+        "secure": false,
+        "outcome": "record returned to the laboratory"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: Org2MSP is not a party to evidence SEC-06525DE-P06"
+      }
+    },
+    {
+      "id": "P02",
+      "severity": "High",
+      "finding": "Endorsement policy implicit",
+      "attack": "Commit a write endorsed by the company peer only",
+      "pre": {
+        "secure": true,
+        "outcome": "invalidated at validation: ENDORSEMENT_POLICY_FAILURE"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "invalidated at validation: ENDORSEMENT_POLICY_FAILURE"
+      }
+    },
+    {
+      "id": "P03A",
+      "severity": "Medium",
+      "finding": "Role assignment by certificate name",
+      "attack": "Valid Org1 identity without a custody role registers evidence",
+      "pre": {
+        "secure": true,
+        "outcome": "refused at endorsement: identity has no custody role"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: identity has no custody.role attribute"
+      }
+    },
+    {
+      "id": "P03B",
+      "severity": "Medium",
+      "finding": "Role assignment by certificate name",
+      "attack": "Laboratory identity claims a company role",
+      "pre": {
+        "secure": true,
+        "outcome": "refused at endorsement: responder role is required"
+      },
+      "post": {
+        "secure": true,
+        "outcome": "refused at endorsement: role \"responder\" cannot be held by an identity from Org2MSP"
+      }
+    },
+    {
+      "id": "F06",
+      "severity": "Medium",
+      "finding": "Plaintext chaincode transport",
+      "attack": "Connect to the chaincode service without a peer client certificate",
+      "pre": {
+        "service": "block-custody-cc-custody-before",
+        "plaintextAccepted": true,
+        "tlsWithoutClientCertificate": "refused (SSLError)",
+        "secure": false,
+        "outcome": "plaintext gRPC accepted"
+      },
+      "post": {
+        "service": "block-custody-cc-custody-post-org1",
+        "plaintextAccepted": false,
+        "tlsWithoutClientCertificate": "refused (SSLError)",
+        "secure": true,
+        "outcome": "mutual TLS required: refused (SSLError)"
+      }
+    }
+  ]
+}

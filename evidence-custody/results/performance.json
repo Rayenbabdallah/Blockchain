@@ -1,0 +1,424 @@
+{
+  "channels": {
+    "pre": "custody-before",
+    "post": "custody-post"
+  },
+  "levels": [
+    {
+      "concurrency": 1,
+      "cases": 5,
+      "pre": {
+        "api": "pre",
+        "blocks": 40,
+        "cases": 5,
+        "channel": "custody-before",
+        "committedTransactions": 40,
+        "completedHandoffs": 5,
+        "concurrency": 1,
+        "failures": null,
+        "handoffMs": {
+          "median": 16263.841,
+          "p95": 16312.782,
+          "max": 16312.782
+        },
+        "handoffsPerMinute": 3.69,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2031.2635,
+            "p95": 2050.97,
+            "max": 2071.962
+          },
+          "commitWaitMs": {
+            "median": 2023.9470000000001,
+            "p95": 2029.129,
+            "max": 2031.846
+          },
+          "endorseMs": {
+            "median": 4.8185,
+            "p95": 13.667,
+            "max": 38.35
+          },
+          "orderMs": {
+            "median": 1.8159999999999998,
+            "p95": 3.06,
+            "max": 23.3
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 6302,
+          "eventBytes": 2326,
+          "events": 8,
+          "meanBlockBytes": 6302,
+          "recordBytes": 1189,
+          "sampledBlocks": 20,
+          "worldStateBytesPerCase": 3515
+        },
+        "throughputTps": 0.49,
+        "transactionsPerBlock": 1,
+        "wallSeconds": 81.346
+      },
+      "post": {
+        "api": "post",
+        "blocks": 45,
+        "cases": 5,
+        "channel": "custody-post",
+        "committedTransactions": 45,
+        "completedHandoffs": 5,
+        "concurrency": 1,
+        "failures": null,
+        "handoffMs": {
+          "median": 18147.284,
+          "p95": 18172.282,
+          "max": 18172.282
+        },
+        "handoffsPerMinute": 3.37,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2016.23,
+            "p95": 2024.941,
+            "max": 2033.438
+          },
+          "commitWaitMs": {
+            "median": 2007.063,
+            "p95": 2016.501,
+            "max": 2023.329
+          },
+          "endorseMs": {
+            "median": 5.844,
+            "p95": 20.616,
+            "max": 40.304
+          },
+          "orderMs": {
+            "median": 2.001,
+            "p95": 4.016,
+            "max": 5.702
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 6808,
+          "eventBytes": 3511,
+          "events": 9,
+          "meanBlockBytes": 6808,
+          "recordBytes": 1971,
+          "sampledBlocks": 20,
+          "worldStateBytesPerCase": 5482
+        },
+        "throughputTps": 0.5,
+        "transactionsPerBlock": 1,
+        "wallSeconds": 89.12
+      }
+    },
+    {
+      "concurrency": 4,
+      "cases": 8,
+      "pre": {
+        "api": "pre",
+        "blocks": 16,
+        "cases": 8,
+        "channel": "custody-before",
+        "committedTransactions": 64,
+        "completedHandoffs": 8,
+        "concurrency": 4,
+        "failures": null,
+        "handoffMs": {
+          "median": 16312.270499999999,
+          "p95": 16345.39,
+          "max": 16345.39
+        },
+        "handoffsPerMinute": 14.71,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2035.623,
+            "p95": 2071.775,
+            "max": 2071.775
+          },
+          "commitWaitMs": {
+            "median": 2023.482,
+            "p95": 2033.012,
+            "max": 2034.09
+          },
+          "endorseMs": {
+            "median": 7.354,
+            "p95": 47.152,
+            "max": 47.152
+          },
+          "orderMs": {
+            "median": 2.607,
+            "p95": 5.836,
+            "max": 7.392
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 5560,
+          "eventBytes": 2325,
+          "events": 8,
+          "meanBlockBytes": 22242,
+          "recordBytes": 1188,
+          "sampledBlocks": 16,
+          "worldStateBytesPerCase": 3513
+        },
+        "throughputTps": 1.96,
+        "transactionsPerBlock": 4,
+        "wallSeconds": 32.625
+      },
+      "post": {
+        "api": "post",
+        "blocks": 18,
+        "cases": 8,
+        "channel": "custody-post",
+        "committedTransactions": 72,
+        "completedHandoffs": 8,
+        "concurrency": 4,
+        "failures": null,
+        "handoffMs": {
+          "median": 17795.5635,
+          "p95": 18170.518,
+          "max": 18170.518
+        },
+        "handoffsPerMinute": 13.49,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2017.1695,
+            "p95": 2028.646,
+            "max": 2028.646
+          },
+          "commitWaitMs": {
+            "median": 2003.3229999999999,
+            "p95": 2017.373,
+            "max": 2017.931
+          },
+          "endorseMs": {
+            "median": 8.021,
+            "p95": 28.201,
+            "max": 30.445
+          },
+          "orderMs": {
+            "median": 3.621,
+            "p95": 5.37,
+            "max": 6.556
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 6541,
+          "eventBytes": 3510,
+          "events": 9,
+          "meanBlockBytes": 26164,
+          "recordBytes": 1971,
+          "sampledBlocks": 18,
+          "worldStateBytesPerCase": 5481
+        },
+        "throughputTps": 2.02,
+        "transactionsPerBlock": 4,
+        "wallSeconds": 35.593
+      }
+    },
+    {
+      "concurrency": 8,
+      "cases": 16,
+      "pre": {
+        "api": "pre",
+        "blocks": 16,
+        "cases": 16,
+        "channel": "custody-before",
+        "committedTransactions": 128,
+        "completedHandoffs": 16,
+        "concurrency": 8,
+        "failures": null,
+        "handoffMs": {
+          "median": 16349.1155,
+          "p95": 16389.943,
+          "max": 16389.943
+        },
+        "handoffsPerMinute": 29.36,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2040.849,
+            "p95": 2080.072,
+            "max": 2080.072
+          },
+          "commitWaitMs": {
+            "median": 2028.831,
+            "p95": 2034.012,
+            "max": 2034.012
+          },
+          "endorseMs": {
+            "median": 7.963,
+            "p95": 43.538,
+            "max": 43.538
+          },
+          "orderMs": {
+            "median": 3.283,
+            "p95": 6.975,
+            "max": 8.04
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 5428,
+          "eventBytes": 2325,
+          "events": 8,
+          "meanBlockBytes": 43427,
+          "recordBytes": 1189,
+          "sampledBlocks": 16,
+          "worldStateBytesPerCase": 3514
+        },
+        "throughputTps": 3.91,
+        "transactionsPerBlock": 8,
+        "wallSeconds": 32.699
+      },
+      "post": {
+        "api": "post",
+        "blocks": 18,
+        "cases": 16,
+        "channel": "custody-post",
+        "committedTransactions": 144,
+        "completedHandoffs": 16,
+        "concurrency": 8,
+        "failures": null,
+        "handoffMs": {
+          "median": 17810.388,
+          "p95": 18240.366,
+          "max": 18240.366
+        },
+        "handoffsPerMinute": 26.95,
+        "latencyMs": {
+          "commitMs": {
+            "median": 2024.9344999999998,
+            "p95": 2035.569,
+            "max": 2035.569
+          },
+          "commitWaitMs": {
+            "median": 2005.6625,
+            "p95": 2020.02,
+            "max": 2022.097
+          },
+          "endorseMs": {
+            "median": 11.81,
+            "p95": 39.182,
+            "max": 40.273
+          },
+          "orderMs": {
+            "median": 5.002,
+            "p95": 7.649,
+            "max": 7.703
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 6484,
+          "eventBytes": 3510,
+          "events": 9,
+          "meanBlockBytes": 51877,
+          "recordBytes": 1971,
+          "sampledBlocks": 18,
+          "worldStateBytesPerCase": 5481
+        },
+        "throughputTps": 4.04,
+        "transactionsPerBlock": 8,
+        "wallSeconds": 35.621
+      }
+    },
+    {
+      "concurrency": 16,
+      "cases": 32,
+      "pre": {
+        "api": "pre",
+        "blocks": 26,
+        "cases": 32,
+        "channel": "custody-before",
+        "committedTransactions": 256,
+        "completedHandoffs": 32,
+        "concurrency": 16,
+        "failures": null,
+        "handoffMs": {
+          "median": 447.587,
+          "p95": 2402.93,
+          "max": 2485.493
+        },
+        "handoffsPerMinute": 671.67,
+        "latencyMs": {
+          "commitMs": {
+            "median": 57.3315,
+            "p95": 83.947,
+            "max": 2049.654
+          },
+          "commitWaitMs": {
+            "median": 44.9315,
+            "p95": 62.485,
+            "max": 2034.951
+          },
+          "endorseMs": {
+            "median": 8.891,
+            "p95": 49.441,
+            "max": 52.659
+          },
+          "orderMs": {
+            "median": 2.979,
+            "p95": 4.981,
+            "max": 6.53
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 5328,
+          "eventBytes": 2326,
+          "events": 8,
+          "meanBlockBytes": 53285,
+          "recordBytes": 1189,
+          "sampledBlocks": 20,
+          "worldStateBytesPerCase": 3515
+        },
+        "throughputTps": 89.56,
+        "transactionsPerBlock": 9.85,
+        "wallSeconds": 2.859
+      },
+      "post": {
+        "api": "post",
+        "blocks": 30,
+        "cases": 32,
+        "channel": "custody-post",
+        "committedTransactions": 288,
+        "completedHandoffs": 32,
+        "concurrency": 16,
+        "failures": null,
+        "handoffMs": {
+          "median": 657.923,
+          "p95": 2658.353,
+          "max": 4635.108
+        },
+        "handoffsPerMinute": 362.74,
+        "latencyMs": {
+          "commitMs": {
+            "median": 77.737,
+            "p95": 102.537,
+            "max": 2022.342
+          },
+          "commitWaitMs": {
+            "median": 65.795,
+            "p95": 86.867,
+            "max": 2015.899
+          },
+          "endorseMs": {
+            "median": 9.212,
+            "p95": 26.398,
+            "max": 32.402
+          },
+          "orderMs": {
+            "median": 3.529,
+            "p95": 5.156,
+            "max": 7.334
+          }
+        },
+        "storage": {
+          "blockBytesPerTransaction": 6340,
+          "eventBytes": 3510,
+          "events": 9,
+          "meanBlockBytes": 63407,
+          "recordBytes": 1971,
+          "sampledBlocks": 20,
+          "worldStateBytesPerCase": 5481
+        },
+        "throughputTps": 54.41,
+        "transactionsPerBlock": 9.6,
+        "wallSeconds": 5.293
+      }
+    }
+  ]
+}
