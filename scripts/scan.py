@@ -14,7 +14,7 @@ import tarfile
 import tempfile
 from pathlib import Path
 
-from network import ROOT, go_env
+from network import ROOT, git_top, go_env
 
 RULES = (
     ("ND1", "Wall-clock time in chaincode", r"\btime\.Now\(", "Endorsers disagree; use the proposal timestamp"),
@@ -33,8 +33,9 @@ RULES = (
 def source(release, into):
     if release == "post":
         return ROOT / "chaincode"
-    archive = subprocess.run(["git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "pre-audit", "chaincode"],
-                             cwd=ROOT, capture_output=True, check=True).stdout
+    top = git_top()
+    archive = subprocess.run(["git", "-c", f"safe.directory={top.as_posix()}", "archive", "pre-audit", "chaincode"],
+                             cwd=top, capture_output=True, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
         bundle.extractall(into, filter="data")
     return Path(into) / "chaincode"

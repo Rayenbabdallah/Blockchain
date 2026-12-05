@@ -48,6 +48,13 @@ CA_USERS = {
 ENDORSEMENT_POLICY = "AND(" + ",".join(f"'{msp}.peer'" for msp, _ in ORGS.values()) + ")"
 
 
+def git_top():
+    """The repository root; the release tags keep chaincode/ and client/ at their top level."""
+    found = subprocess.run(["git", "-c", f"safe.directory=*", "rev-parse", "--show-toplevel"], cwd=ROOT,
+                           capture_output=True, text=True, check=True).stdout.strip()
+    return Path(found)
+
+
 def run(*args, cwd=ROOT, env=None, capture=False):
     result = subprocess.run(
         [str(arg) for arg in args], cwd=cwd, env=env, text=True,
@@ -517,8 +524,9 @@ def deploy(name, version, source_ref):
         if source_ref not in {"pre-audit", "post-audit"}:
             raise ValueError("use the pre-audit or post-audit source tag")
         archive = build / "source.zip"
-        run("git", "-c", f"safe.directory={ROOT.as_posix()}", "archive", "--format=zip", "-o",
-            archive, source_ref, "chaincode", "client")
+        top = git_top()
+        run("git", "-c", f"safe.directory={top.as_posix()}", "archive", "--format=zip", "-o",
+            archive, source_ref, "chaincode", "client", cwd=top)
         source = Path(tempfile.mkdtemp(prefix="source-", dir=build))
         with zipfile.ZipFile(archive) as snapshot:
             snapshot.extractall(source)
