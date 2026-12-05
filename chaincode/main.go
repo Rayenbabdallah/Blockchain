@@ -1,16 +1,22 @@
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"log"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
+	"github.com/hyperledger/fabric-chaincode-go/v2/pkg/statebased"
 	"github.com/hyperledger/fabric-chaincode-go/v2/shim"
 	"github.com/hyperledger/fabric-contract-api-go/v2/contractapi"
 )
@@ -23,16 +29,32 @@ const (
 	lead      = "response-lead"
 	examiner  = "lab-examiner"
 
-	collecting       = "collecting"
-	reviewing        = "awaiting-review"
-	approved         = "approved"
-	pending          = "pending"
-	accepted         = "accepted"
-	checklistVersion = "1.0"
+	// Fabric CA embeds this enrollment attribute in the X.509 certificate (custody.role=...:ecert).
+	roleAttribute = "custody.role"
+
+	collecting = "collecting"
+	reviewing  = "awaiting-review"
+	approved   = "approved"
+	pending    = "pending"
+	accepted   = "accepted"
+	rejected   = "rejected"
+
+	checklistVersion = "2.0"
+	manifestField    = "manifest"
+	maxManifestBytes = 64 << 10
+
+	hashMismatch = "hash-mismatch"
 )
 
 var evidenceID = regexp.MustCompile(`^[A-Z][A-Z0-9-]{2,39}$`)
 var requiredSteps = []string{"identify-device", "write-protection", "image-media", "verify-hash"}
+
+// Coded reasons a recipient can give when refusing a transfer. Free text stays off-chain.
+var rejectionReasons = []string{hashMismatch, "media-damaged", "wrong-item"}
+
+// Each custody role can only be held by an identity from the organization that performs it,
+// so one organization's CA cannot issue a certificate that acts for the other organization.
+var roleOrganization = map[string]string{responder: company, lead: company, examiner: lab}
 
 type CustodyContract struct {
 	contractapi.Contract
@@ -40,7 +62,8 @@ type CustodyContract struct {
 
 type Staff struct {
 	Organization string `json:"organization"`
-	Identity     string `json:"identity"`
+	ID           string `json:"id"`
+	Name         string `json:"name"`
 	Role         string `json:"role"`
 }
 
@@ -55,7 +78,10 @@ type Evidence struct {
 	ID               string          `json:"id"`
 	CaseRef          string          `json:"caseRef"`
 	SourceDevice     string          `json:"sourceDevice"`
+	ImageCommitment  string          `json:"imageCommitment"`
+	SealDigest       string          `json:"sealDigest"`
 	ImageHash        string          `json:"imageHash"`
+	Seal             string          `json:"seal"`
 	AcquiredAt       string          `json:"acquiredAt"`
 	Collector        Staff           `json:"collector"`
 	Steps            []ChecklistStep `json:"steps"`
@@ -63,6 +89,7 @@ type Evidence struct {
 	ChecklistVersion string          `json:"checklistVersion"`
 	CurrentCustodian string          `json:"currentCustodian"`
 	PendingRecipient string          `json:"pendingRecipient"`
+	Parties          []string        `json:"parties"`
 	Status           string          `json:"status"`
 	EventCount       int             `json:"eventCount"`
 }
@@ -71,15 +98,43 @@ type CustodyEvent struct {
 	Sequence    int    `json:"sequence"`
 	Kind        string `json:"kind"`
 	Transaction string `json:"transaction"`
-	RecordedAt  string `json:"recordedAt"`
+	AssertedAt  string `json:"assertedAt"`
 	Actor       Staff  `json:"actor"`
 	Detail      string `json:"detail"`
 }
 
-// The demo maps the test network's separately issued end-user certificates to roles.
+// Manifest is the off-chain acquisition checklist. It reaches the contract as transient data,
+// which endorsing peers read but which is not written to the block.
+type Manifest struct {
+	Version         string            `json:"version"`
+	EvidenceID      string            `json:"evidenceId"`
+	SourceDevice    string            `json:"sourceDevice"`
+	ImageCommitment string            `json:"imageCommitment"`
+	SignedSteps     []ChecklistStep   `json:"signedSteps"`
+	ProcedureNotes  map[string]string `json:"procedureNotes"`
+}
+
 func caller(ctx contractapi.TransactionContextInterface) (Staff, error) {
 	identity := ctx.GetClientIdentity()
 	org, err := identity.GetMSPID()
+	if err != nil {
+		return Staff{}, err
+	}
+	role, found, err := identity.GetAttributeValue(roleAttribute)
+	if err != nil {
+		return Staff{}, err
+	}
+	if !found {
+		return Staff{}, fmt.Errorf("identity has no %s attribute", roleAttribute)
+	}
+	if expected, known := roleOrganization[role]; !known || expected != org {
+		return Staff{}, fmt.Errorf("role %q cannot be held by an identity from %s", role, org)
+	}
+	encoded, err := identity.GetID()
+	if err != nil {
+		return Staff{}, err
+	}
+	id, err := base64.StdEncoding.DecodeString(encoded)
 	if err != nil {
 		return Staff{}, err
 	}
@@ -87,20 +142,7 @@ func caller(ctx contractapi.TransactionContextInterface) (Staff, error) {
 	if err != nil || cert == nil {
 		return Staff{}, fmt.Errorf("a recognized X.509 enrollment is required")
 	}
-
-	name := cert.Subject.CommonName
-	var role string
-	switch {
-	case org == company && name == "User1@org1.example.com":
-		role = responder
-	case org == company && name == "User2@org1.example.com":
-		role = lead
-	case org == lab && name == "User1@org2.example.com":
-		role = examiner
-	default:
-		return Staff{}, fmt.Errorf("identity has no custody role")
-	}
-	return Staff{Organization: org, Identity: name, Role: role}, nil
+	return Staff{Organization: org, ID: string(id), Name: cert.Subject.CommonName, Role: role}, nil
 }
 
 func requireRole(ctx contractapi.TransactionContextInterface, role string) (Staff, error) {
@@ -114,6 +156,8 @@ func requireRole(ctx contractapi.TransactionContextInterface, role string) (Staf
 	return staff, nil
 }
 
+// The proposal timestamp is chosen by the submitting client; the ledger's block order is the
+// trustworthy sequence. The value is stored as an assertion, not as an independent clock.
 func timestamp(ctx contractapi.TransactionContextInterface) (string, error) {
 	ts, err := ctx.GetStub().GetTxTimestamp()
 	if err != nil {
@@ -130,6 +174,17 @@ func digest(value string) (string, error) {
 		return "", fmt.Errorf("expected a hexadecimal SHA-256 digest")
 	}
 	return strings.ToLower(value), nil
+}
+
+func sha(data []byte) string {
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:])
+}
+
+// commitment hides the image digest on the shared ledger until the recipient, who holds the
+// seal delivered with the copy, reveals a digest it computed from the received file.
+func commitment(seal, imageHash string) string {
+	return sha([]byte(seal + ":" + imageHash))
 }
 
 func evidenceKey(ctx contractapi.TransactionContextInterface, id string) (string, error) {
@@ -158,6 +213,33 @@ func load(ctx contractapi.TransactionContextInterface, id string) (*Evidence, er
 	return &record, nil
 }
 
+// endorsers are both channel organizations plus every organization that has been a party to the
+// case. The key-level policy keeps a later channel member from endorsing a case it is not part of.
+func endorsers(record *Evidence) []string {
+	orgs := []string{company, lab}
+	for _, party := range record.Parties {
+		if !slices.Contains(orgs, party) {
+			orgs = append(orgs, party)
+		}
+	}
+	return orgs
+}
+
+func protect(ctx contractapi.TransactionContextInterface, key string, orgs []string) error {
+	policy, err := statebased.NewStateEP(nil)
+	if err != nil {
+		return err
+	}
+	if err := policy.AddOrgs(statebased.RoleTypePeer, orgs...); err != nil {
+		return err
+	}
+	value, err := policy.Policy()
+	if err != nil {
+		return err
+	}
+	return ctx.GetStub().SetStateValidationParameter(key, value)
+}
+
 func saveEvent(ctx contractapi.TransactionContextInterface, record *Evidence, actor Staff, kind, detail string) error {
 	record.EventCount++
 	at, err := timestamp(ctx)
@@ -166,7 +248,7 @@ func saveEvent(ctx contractapi.TransactionContextInterface, record *Evidence, ac
 	}
 	event := CustodyEvent{
 		Sequence: record.EventCount, Kind: kind, Actor: actor,
-		Transaction: ctx.GetStub().GetTxID(), RecordedAt: at, Detail: detail,
+		Transaction: ctx.GetStub().GetTxID(), AssertedAt: at, Detail: detail,
 	}
 	eventKey, err := ctx.GetStub().CreateCompositeKey("custody", []string{record.ID, fmt.Sprintf("%06d", event.Sequence)})
 	if err != nil {
@@ -187,10 +269,110 @@ func saveEvent(ctx contractapi.TransactionContextInterface, record *Evidence, ac
 	if err != nil {
 		return err
 	}
-	return ctx.GetStub().PutState(key, evidenceData)
+	if err := ctx.GetStub().PutState(key, evidenceData); err != nil {
+		return err
+	}
+	orgs := endorsers(record)
+	if err := protect(ctx, eventKey, orgs); err != nil {
+		return err
+	}
+	return protect(ctx, key, orgs)
 }
 
-func (c *CustodyContract) RegisterEvidence(ctx contractapi.TransactionContextInterface, id, caseRef, sourceDevice, imageHash, acquiredAt string) error {
+// rejectDuplicateKeys refuses JSON that repeats an object key, which different parsers resolve
+// differently and which would let one document show two readers two different values.
+func rejectDuplicateKeys(document []byte) error {
+	decoder := json.NewDecoder(bytes.NewReader(document))
+	var walk func() error
+	walk = func() error {
+		token, err := decoder.Token()
+		if err != nil {
+			return err
+		}
+		switch token {
+		case json.Delim('{'):
+			seen := map[string]bool{}
+			for decoder.More() {
+				keyToken, err := decoder.Token()
+				if err != nil {
+					return err
+				}
+				key := keyToken.(string)
+				if seen[key] {
+					return fmt.Errorf("duplicate manifest field %q", key)
+				}
+				seen[key] = true
+				if err := walk(); err != nil {
+					return err
+				}
+			}
+			_, err = decoder.Token()
+			return err
+		case json.Delim('['):
+			for decoder.More() {
+				if err := walk(); err != nil {
+					return err
+				}
+			}
+			_, err = decoder.Token()
+			return err
+		}
+		return nil
+	}
+	if err := walk(); err != nil {
+		return err
+	}
+	if _, err := decoder.Token(); !errors.Is(err, io.EOF) {
+		return fmt.Errorf("unexpected data after the manifest")
+	}
+	return nil
+}
+
+// verifiedManifest validates the checklist document against the ledger record on every
+// endorsing peer and returns its SHA-256 digest. No client-side check is trusted.
+func verifiedManifest(ctx contractapi.TransactionContextInterface, record *Evidence) (string, error) {
+	transient, err := ctx.GetStub().GetTransient()
+	if err != nil {
+		return "", err
+	}
+	document := transient[manifestField]
+	if len(document) == 0 {
+		return "", fmt.Errorf("the checklist manifest must be supplied as transient data")
+	}
+	if len(document) > maxManifestBytes {
+		return "", fmt.Errorf("the checklist manifest exceeds %d bytes", maxManifestBytes)
+	}
+	if err := rejectDuplicateKeys(document); err != nil {
+		return "", fmt.Errorf("invalid checklist manifest: %w", err)
+	}
+	decoder := json.NewDecoder(bytes.NewReader(document))
+	decoder.DisallowUnknownFields()
+	var manifest Manifest
+	if err := decoder.Decode(&manifest); err != nil {
+		return "", fmt.Errorf("invalid checklist manifest: %w", err)
+	}
+	if manifest.Version != checklistVersion {
+		return "", fmt.Errorf("unsupported acquisition checklist version")
+	}
+	if manifest.EvidenceID != record.ID || manifest.SourceDevice != record.SourceDevice ||
+		manifest.ImageCommitment != record.ImageCommitment {
+		return "", fmt.Errorf("checklist references differ from the registered evidence")
+	}
+	if !slices.Equal(manifest.SignedSteps, record.Steps) {
+		return "", fmt.Errorf("checklist step records differ from the signed ledger entries")
+	}
+	if len(manifest.ProcedureNotes) != len(requiredSteps) {
+		return "", fmt.Errorf("checklist must contain one procedure note per required step")
+	}
+	for _, step := range requiredSteps {
+		if strings.TrimSpace(manifest.ProcedureNotes[step]) == "" {
+			return "", fmt.Errorf("checklist procedure note for %s is missing", step)
+		}
+	}
+	return sha(document), nil
+}
+
+func (c *CustodyContract) RegisterEvidence(ctx contractapi.TransactionContextInterface, id, caseRef, sourceDevice, imageCommitment, sealDigest, acquiredAt string) error {
 	actor, err := requireRole(ctx, responder)
 	if err != nil {
 		return err
@@ -209,7 +391,11 @@ func (c *CustodyContract) RegisterEvidence(ctx contractapi.TransactionContextInt
 	if !evidenceID.MatchString(caseRef) || !evidenceID.MatchString(sourceDevice) {
 		return fmt.Errorf("case and source references must be coded identifiers")
 	}
-	hash, err := digest(imageHash)
+	committed, err := digest(imageCommitment)
+	if err != nil {
+		return err
+	}
+	seal, err := digest(sealDigest)
 	if err != nil {
 		return err
 	}
@@ -225,9 +411,9 @@ func (c *CustodyContract) RegisterEvidence(ctx contractapi.TransactionContextInt
 		return fmt.Errorf("acquisition time cannot be after registration proposal time")
 	}
 	record := &Evidence{
-		ID: id, CaseRef: caseRef, SourceDevice: sourceDevice, ImageHash: hash,
+		ID: id, CaseRef: caseRef, SourceDevice: sourceDevice, ImageCommitment: committed, SealDigest: seal,
 		AcquiredAt: acquired.UTC().Format(time.RFC3339Nano), Collector: actor,
-		CurrentCustodian: company, Status: collecting, Steps: []ChecklistStep{},
+		CurrentCustodian: company, Status: collecting, Steps: []ChecklistStep{}, Parties: []string{company},
 	}
 	return saveEvent(ctx, record, actor, "registered", "")
 }
@@ -241,17 +427,11 @@ func (c *CustodyContract) SignChecklistStep(ctx contractapi.TransactionContextIn
 	if err != nil {
 		return err
 	}
-	if record.Status != collecting || record.Collector.Identity != actor.Identity {
+	if record.Status != collecting || record.Collector.ID != actor.ID {
 		return fmt.Errorf("the assigned responder can sign steps during collection")
 	}
-	recognized := false
-	for _, required := range requiredSteps {
-		if step == required {
-			recognized = true
-			break
-		}
-	}
-	if !recognized || (result != "complete" && !(step == "write-protection" && result == "not-applicable")) {
+	if !slices.Contains(requiredSteps, step) ||
+		(result != "complete" && !(step == "write-protection" && result == "not-applicable")) {
 		return fmt.Errorf("invalid checklist step or result")
 	}
 	for _, entry := range record.Steps {
@@ -267,7 +447,9 @@ func (c *CustodyContract) SignChecklistStep(ctx contractapi.TransactionContextIn
 	return saveEvent(ctx, record, actor, "step-signed", step)
 }
 
-func (c *CustodyContract) FinalizeChecklist(ctx contractapi.TransactionContextInterface, id, version, checklistHash string) error {
+// FinalizeChecklist commits the responder to the exact checklist bytes, which every endorsing
+// peer validates against the registered evidence and signed steps.
+func (c *CustodyContract) FinalizeChecklist(ctx contractapi.TransactionContextInterface, id string) error {
 	actor, err := requireRole(ctx, responder)
 	if err != nil {
 		return err
@@ -276,23 +458,21 @@ func (c *CustodyContract) FinalizeChecklist(ctx contractapi.TransactionContextIn
 	if err != nil {
 		return err
 	}
-	if record.Status != collecting || record.Collector != actor || len(record.Steps) != len(requiredSteps) {
+	if record.Status != collecting || record.Collector.ID != actor.ID || len(record.Steps) != len(requiredSteps) {
 		return fmt.Errorf("the assigned responder must complete all checklist steps before finalizing")
 	}
-	if version != checklistVersion {
-		return fmt.Errorf("unsupported acquisition checklist version")
-	}
-	hash, err := digest(checklistHash)
+	hash, err := verifiedManifest(ctx, record)
 	if err != nil {
 		return err
 	}
 	record.ChecklistHash = hash
-	record.ChecklistVersion = version
+	record.ChecklistVersion = checklistVersion
 	record.Status = reviewing
 	return saveEvent(ctx, record, actor, "checklist-finalized", hash)
 }
 
-func (c *CustodyContract) ApproveChecklist(ctx contractapi.TransactionContextInterface, id, checklistHash string) error {
+// ApproveChecklist requires a different person to submit the same bytes the responder finalized.
+func (c *CustodyContract) ApproveChecklist(ctx contractapi.TransactionContextInterface, id string) error {
 	actor, err := requireRole(ctx, lead)
 	if err != nil {
 		return err
@@ -301,10 +481,13 @@ func (c *CustodyContract) ApproveChecklist(ctx contractapi.TransactionContextInt
 	if err != nil {
 		return err
 	}
-	if record.Status != reviewing || record.Collector.Identity == actor.Identity {
+	if record.Status != reviewing {
 		return fmt.Errorf("the acquisition checklist must be complete and finalized for separate review")
 	}
-	hash, err := digest(checklistHash)
+	if record.Collector.ID == actor.ID {
+		return fmt.Errorf("the reviewer must be a different person from the collector")
+	}
+	hash, err := verifiedManifest(ctx, record)
 	if err != nil {
 		return err
 	}
@@ -324,16 +507,99 @@ func (c *CustodyContract) ProposeTransfer(ctx contractapi.TransactionContextInte
 	if err != nil {
 		return err
 	}
-	if record.Status != approved || record.CurrentCustodian != company {
+	// A rejected transfer leaves custody with the company, which may send a fresh copy.
+	if (record.Status != approved && record.Status != rejected) || record.CurrentCustodian != company {
 		return fmt.Errorf("the company must hold custody with an approved checklist")
 	}
 	record.Status = pending
 	record.PendingRecipient = lab
+	if !slices.Contains(record.Parties, lab) {
+		record.Parties = append(record.Parties, lab)
+	}
 	return saveEvent(ctx, record, actor, "transfer-proposed", "forensic-examination")
 }
 
-func (c *CustodyContract) AcceptTransfer(ctx contractapi.TransactionContextInterface, id, receivedHash string) error {
+// openSeal checks that the recipient holds the seal delivered with the copy.
+func openSeal(record *Evidence, seal string) error {
+	if _, err := digest(seal); err != nil {
+		return fmt.Errorf("the transfer seal must be 32 bytes of hexadecimal data")
+	}
+	if sha([]byte(strings.ToLower(seal))) != record.SealDigest {
+		return fmt.Errorf("the transfer seal does not belong to this evidence")
+	}
+	return nil
+}
+
+func pendingForLab(ctx contractapi.TransactionContextInterface, id string) (Staff, *Evidence, error) {
 	actor, err := requireRole(ctx, examiner)
+	if err != nil {
+		return Staff{}, nil, err
+	}
+	record, err := load(ctx, id)
+	if err != nil {
+		return Staff{}, nil, err
+	}
+	if record.Status != pending || record.PendingRecipient != actor.Organization {
+		return Staff{}, nil, fmt.Errorf("no pending transfer for the laboratory")
+	}
+	return actor, record, nil
+}
+
+func (c *CustodyContract) AcceptTransfer(ctx contractapi.TransactionContextInterface, id, receivedHash, seal string) error {
+	actor, record, err := pendingForLab(ctx, id)
+	if err != nil {
+		return err
+	}
+	if err := openSeal(record, seal); err != nil {
+		return err
+	}
+	hash, err := digest(receivedHash)
+	if err != nil {
+		return err
+	}
+	seal = strings.ToLower(seal)
+	if commitment(seal, hash) != record.ImageCommitment {
+		return fmt.Errorf("received image hash differs from the registered hash; record the failed verification with RejectTransfer")
+	}
+	// The digest and seal become public once the recipient has proven it computed the digest.
+	record.ImageHash = hash
+	record.Seal = seal
+	record.CurrentCustodian = actor.Organization
+	record.PendingRecipient = ""
+	record.Status = accepted
+	return saveEvent(ctx, record, actor, "transfer-accepted", hash)
+}
+
+// RejectTransfer commits the recipient's refusal, including a failed hash verification, so
+// that the event becomes part of the custody history instead of an unrecorded endorsement error.
+// Custody stays with the sender and the pending transfer is closed.
+func (c *CustodyContract) RejectTransfer(ctx contractapi.TransactionContextInterface, id, receivedHash, seal, reason string) error {
+	actor, record, err := pendingForLab(ctx, id)
+	if err != nil {
+		return err
+	}
+	if err := openSeal(record, seal); err != nil {
+		return err
+	}
+	hash, err := digest(receivedHash)
+	if err != nil {
+		return err
+	}
+	if !slices.Contains(rejectionReasons, reason) {
+		return fmt.Errorf("rejection reason must be one of %s", strings.Join(rejectionReasons, ", "))
+	}
+	if reason == hashMismatch && commitment(strings.ToLower(seal), hash) == record.ImageCommitment {
+		return fmt.Errorf("received hash matches the registered hash; accept the transfer or give another reason")
+	}
+	record.PendingRecipient = ""
+	record.Status = rejected
+	return saveEvent(ctx, record, actor, "transfer-rejected", fmt.Sprintf("reason=%s received=%s", reason, hash))
+}
+
+// CancelTransfer lets the response lead withdraw a transfer the recipient has not answered,
+// so a pending handoff cannot remain open indefinitely.
+func (c *CustodyContract) CancelTransfer(ctx contractapi.TransactionContextInterface, id string) error {
+	actor, err := requireRole(ctx, lead)
 	if err != nil {
 		return err
 	}
@@ -341,31 +607,38 @@ func (c *CustodyContract) AcceptTransfer(ctx contractapi.TransactionContextInter
 	if err != nil {
 		return err
 	}
-	if record.Status != pending || record.PendingRecipient != actor.Organization {
-		return fmt.Errorf("no pending transfer for the laboratory")
+	if record.Status != pending || record.CurrentCustodian != company {
+		return fmt.Errorf("no pending company transfer to cancel")
 	}
-	hash, err := digest(receivedHash)
-	if err != nil {
-		return err
-	}
-	if record.ImageHash != hash {
-		return fmt.Errorf("received image hash differs from the registered hash")
-	}
-	record.CurrentCustodian = actor.Organization
+	recipient := record.PendingRecipient
 	record.PendingRecipient = ""
-	record.Status = accepted
-	return saveEvent(ctx, record, actor, "transfer-accepted", hash)
+	record.Status = approved
+	return saveEvent(ctx, record, actor, "transfer-cancelled", recipient)
+}
+
+// Reads are limited to organizations that are parties to the case. Peer administrators of
+// every channel member can still read world state directly; see the README on confidentiality.
+func readable(ctx contractapi.TransactionContextInterface, id string) (*Evidence, error) {
+	staff, err := caller(ctx)
+	if err != nil {
+		return nil, err
+	}
+	record, err := load(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if !slices.Contains(record.Parties, staff.Organization) {
+		return nil, fmt.Errorf("%s is not a party to evidence %s", staff.Organization, id)
+	}
+	return record, nil
 }
 
 func (c *CustodyContract) GetEvidence(ctx contractapi.TransactionContextInterface, id string) (*Evidence, error) {
-	if _, err := caller(ctx); err != nil {
-		return nil, err
-	}
-	return load(ctx, id)
+	return readable(ctx, id)
 }
 
 func (c *CustodyContract) GetHistory(ctx contractapi.TransactionContextInterface, id string) ([]CustodyEvent, error) {
-	if _, err := c.GetEvidence(ctx, id); err != nil {
+	if _, err := readable(ctx, id); err != nil {
 		return nil, err
 	}
 	iterator, err := ctx.GetStub().GetStateByPartialCompositeKey("custody", []string{id})
@@ -388,19 +661,46 @@ func (c *CustodyContract) GetHistory(ctx contractapi.TransactionContextInterface
 	return history, nil
 }
 
+// serverTLS loads the chaincode service's TLS key pair and the CA certificates that peers'
+// client certificates must chain to. The peer-to-chaincode connection is mutually authenticated.
+func serverTLS() (shim.TLSProperties, error) {
+	files := map[string]string{}
+	for _, name := range []string{"CHAINCODE_TLS_KEY", "CHAINCODE_TLS_CERT", "CHAINCODE_CLIENT_CA"} {
+		path := os.Getenv(name)
+		if path == "" {
+			return shim.TLSProperties{}, fmt.Errorf("%s is required: the chaincode service only accepts mutually authenticated TLS", name)
+		}
+		files[name] = path
+	}
+	key, err := os.ReadFile(files["CHAINCODE_TLS_KEY"])
+	if err != nil {
+		return shim.TLSProperties{}, err
+	}
+	cert, err := os.ReadFile(files["CHAINCODE_TLS_CERT"])
+	if err != nil {
+		return shim.TLSProperties{}, err
+	}
+	clientCAs, err := os.ReadFile(files["CHAINCODE_CLIENT_CA"])
+	if err != nil {
+		return shim.TLSProperties{}, err
+	}
+	return shim.TLSProperties{Key: key, Cert: cert, ClientCACerts: clientCAs}, nil
+}
+
 func main() {
 	packageID := os.Getenv("CHAINCODE_ID")
 	if packageID == "" {
 		log.Fatal("CHAINCODE_ID is required")
 	}
+	tls, err := serverTLS()
+	if err != nil {
+		log.Fatal(err)
+	}
 	chaincode, err := contractapi.NewChaincode(&CustodyContract{})
 	if err != nil {
 		log.Fatal(err)
 	}
-	server := shim.ChaincodeServer{
-		CCID: packageID, Address: "0.0.0.0:9999", CC: chaincode,
-		TLSProps: shim.TLSProperties{Disabled: true},
-	}
+	server := shim.ChaincodeServer{CCID: packageID, Address: "0.0.0.0:9999", CC: chaincode, TLSProps: tls}
 	if err := server.Start(); err != nil {
 		log.Fatal(err)
 	}

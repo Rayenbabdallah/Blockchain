@@ -1,9 +1,17 @@
-# Three independent source reviews
+# Three AI-assisted source reviews
 
-Each model reviewed frozen source commit `c0885473cb43a36d704ec1da9e6656f43e0a8e1e`
-using the scope in [review-instructions.md](review-instructions.md).
-The reviews were conducted independently and were static. The project
-evaluation supplies deployment and runtime evidence.
+Three language models each reviewed the frozen pre-audit source (commit
+`c0885473cb43a36d704ec1da9e6656f43e0a8e1e`, tag `pre-audit`) using the scope in
+[review-instructions.md](review-instructions.md). These are AI-assisted
+static reviews, not reviews by an external audit firm. Each model worked
+separately from the same instructions. The team checked every finding against
+the source and reproduced it on the running network before accepting it
+([disposition.md](disposition.md)).
+
+A second review of the pre-audit design added findings P01 to P07. It
+covered identity, endorsement, consensus, data exposure and verification
+semantics, and it is also AI-assisted. These findings are listed in the
+disposition.
 
 ## gpt-6.2-astra
 

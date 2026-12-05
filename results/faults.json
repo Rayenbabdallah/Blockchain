@@ -1,0 +1,112 @@
+{
+  "channels": {
+    "pre": "custody-before",
+    "post": "custody-post"
+  },
+  "scenarios": [
+    {
+      "scenario": "All components running",
+      "expectation": "both releases commit",
+      "pre": {
+        "committed": true,
+        "seconds": 2.11,
+        "detail": "{\"transactionId\":\"11208b430020e0cb6e0113b760875f4d133ca4da929489a5569613165f47cfa2\",\"block\":300,\"status\":\"VALID\",\"endorseMs\":50.472,\"orderMs\":4.093,\"commitWaitMs\":2020.95,\"commitMs\":2075.516}"
+      },
+      "post": {
+        "committed": true,
+        "seconds": 1.66,
+        "detail": "{\"transactionId\":\"b7237eafef2434720de165c78ca566180fe673cd4c4e04305caefe71f0d8d957\",\"block\":274,\"status\":\"VALID\",\"endorseMs\":25.411,\"orderMs\":2.387,\"commitWaitMs\":1597.26,\"commitMs\":1625.059}"
+      }
+    },
+    {
+      "scenario": "Laboratory peer stopped",
+      "expectation": "no release commits with one organization's endorsement; the company can still read",
+      "pre": {
+        "committed": false,
+        "seconds": 0.11,
+        "detail": "    Message: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp: lookup peer0.org2.example.com on 127.0.0.11:53: no such host\"",
+        "companyReadSucceeded": true
+      },
+      "post": {
+        "committed": false,
+        "seconds": 0.05,
+        "detail": "transaction 67bf964a44dd35fce98211acaef6258272a946c2439a6000daafd2ffbf9e64a9 was not endorsed: endorse error: rpc error: code = FailedPrecondition desc = no combination of peers can be derived which satisfy the endorsement policy: no peer c",
+        "companyReadSucceeded": true
+      }
+    },
+    {
+      "scenario": "Laboratory peer restarted",
+      "expectation": "writes resume",
+      "pre": {
+        "recovered": true,
+        "seconds": 14.3,
+        "attempts": 5
+      },
+      "post": {
+        "recovered": true,
+        "seconds": 0.3,
+        "attempts": 1
+      }
+    },
+    {
+      "scenario": "One SmartBFT follower stopped (orderer4)",
+      "expectation": "post-audit keeps committing with 3 of 4 nodes",
+      "post": {
+        "committed": true,
+        "seconds": 1.39,
+        "detail": "{\"transactionId\":\"b6510f87331cc959f8ce47646e7c72b094c4152787c3ee626a384dc8e39085e4\",\"block\":276,\"status\":\"VALID\",\"endorseMs\":28.225,\"orderMs\":1.683,\"commitWaitMs\":1327.4,\"commitMs\":1357.309}"
+      },
+      "pre": {
+        "committed": true,
+        "seconds": 2.08,
+        "detail": "{\"transactionId\":\"f365d88e64d27f57483803e3b761ca048e37c6deacba61bee46a350851b8943b\",\"block\":302,\"status\":\"VALID\",\"endorseMs\":24.638,\"orderMs\":1.627,\"commitWaitMs\":2020.343,\"commitMs\":2046.608}"
+      }
+    },
+    {
+      "scenario": "Two SmartBFT nodes stopped (orderer3, orderer4)",
+      "expectation": "post-audit halts without a 3-node quorum instead of committing unsafely",
+      "post": {
+        "committed": false,
+        "seconds": 0.75,
+        "detail": "    Message: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp: lookup orderer3.example.com on 127.0.0.11:53: no such host\""
+      }
+    },
+    {
+      "scenario": "SmartBFT nodes restarted",
+      "expectation": "post-audit resumes",
+      "post": {
+        "recovered": true,
+        "seconds": 30.2,
+        "attempts": 2
+      }
+    },
+    {
+      "scenario": "First ordering node stopped (pre-audit's only Raft node; one of four SmartBFT nodes)",
+      "expectation": "pre-audit halts; post-audit keeps ordering with the other three",
+      "pre": {
+        "committed": false,
+        "seconds": 0.08,
+        "detail": "    Message: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp: lookup orderer.example.com on 127.0.0.11:53: no such host\""
+      },
+      "post": {
+        "recovered": true,
+        "seconds": 1.2,
+        "attempts": 1
+      }
+    },
+    {
+      "scenario": "First ordering node restarted",
+      "expectation": "pre-audit resumes",
+      "pre": {
+        "recovered": true,
+        "seconds": 11.3,
+        "attempts": 4
+      },
+      "post": {
+        "committed": true,
+        "seconds": 0.34,
+        "detail": "{\"transactionId\":\"84129972a14bb5cb92a2341aef86ef4db2c90ae6d8265d21b259d498b4fde633\",\"block\":279,\"status\":\"VALID\",\"endorseMs\":26.082,\"orderMs\":1.835,\"commitWaitMs\":282.814,\"commitMs\":310.732}"
+      }
+    }
+  ]
+}

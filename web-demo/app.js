@@ -2,7 +2,7 @@
 
 const releases = ["before", "after"];
 const releaseLabel = { before: "Before audit", after: "After audit" };
-const expectedCommits = { before: 8, after: 9 };
+const expectedCommits = { before: 8, after: 11 };
 const organizations = { Org1MSP: "Affected company", Org2MSP: "Independent laboratory" };
 const roleLabel = { responder: "Responder", "response-lead": "Response lead", "lab-examiner": "Lab examiner" };
 const eventLabel = {
@@ -12,6 +12,8 @@ const eventLabel = {
   "checklist-approved": "Checklist approved",
   "transfer-proposed": "Lab handoff proposed",
   "transfer-accepted": "Lab handoff accepted",
+  "transfer-rejected": "Lab rejected the copy",
+  "transfer-cancelled": "Lab handoff withdrawn",
 };
 const actionLabel = {
   register: eventLabel.registered,
@@ -20,6 +22,8 @@ const actionLabel = {
   approve: eventLabel["checklist-approved"],
   propose: eventLabel["transfer-proposed"],
   accept: eventLabel["transfer-accepted"],
+  reject: eventLabel["transfer-rejected"],
+  cancel: eventLabel["transfer-cancelled"],
 };
 
 const state = { recorded: null, live: null, view: "recorded", history: "after", launching: false };
@@ -161,7 +165,7 @@ function renderHistory(d) {
     for (const event of d.caseData.history) {
       const title = event.kind === "step-signed" ?
         eventLabel[event.kind] + " \u00b7 " + event.detail.replaceAll("-", " ") : eventLabel[event.kind];
-      ordered.append(eventRow(event.sequence, title, roleLabel[event.actor.role], event.recordedAt, event.kind === "checklist-finalized"));
+      ordered.append(eventRow(event.sequence, title, roleLabel[event.actor.role], event.recordedAt ?? event.assertedAt, ["checklist-finalized", "transfer-rejected"].includes(event.kind)));
     }
   } else {
     d.transactions.forEach((tx, index) => {
@@ -189,6 +193,9 @@ function renderProof(d) {
   const last = d.caseData.transactions.at(-1);
   const details = el("dl");
   details.append(proofField("Transaction ID", last.transactionId), proofField("Image SHA-256", d.caseData.final.imageHash));
+  if (d.caseData.final.imageCommitment) {
+    details.append(proofField("Image commitment (registered)", d.caseData.final.imageCommitment));
+  }
   if (d.caseData.final.checklistHash) {
     details.append(proofField("Checklist SHA-256", d.caseData.final.checklistHash));
   }
@@ -228,6 +235,7 @@ function renderMetrics() {
     ["Complete histories on both peers", ratio(b.completeConsistentHistories, b.handoffsAttempted), ratio(a.completeConsistentHistories, a.handoffsAttempted)],
     ["Median valid-commit time", seconds(b.medianCommitMs), seconds(a.medianCommitMs)],
     ["95th-percentile valid-commit time", seconds(b.p95CommitMs), seconds(a.p95CommitMs)],
+    ["Failed verifications recorded on the ledger", "Not recorded", String(a.committedRejections)],
     ["Additional audit checks rejected", "Added after audit", String(a.additionalAuditRejections)],
   ];
   const table = el("table");

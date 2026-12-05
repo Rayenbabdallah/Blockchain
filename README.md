@@ -1,82 +1,134 @@
 # Digital Evidence Chain of Custody
 
-The course prototype runs one company-to-laboratory handoff on Hyperledger Fabric.
-The company responder registers a synthetic image and signs assigned acquisition
-steps. The response lead reviews the checklist and proposes the transfer. The lab
-examiner signs acceptance after computing the received image's SHA-256 digest.
-A successful ledger commit updates custody and preserves the earlier events.
+A course prototype on Hyperledger Fabric 3.1.5 that records the handoff of a
+forensic disk image from an affected company (Org1MSP) to an independent
+forensic laboratory (Org2MSP).
+
+The company responder registers the image and signs four acquisition steps,
+then finalizes a checklist manifest. The response lead approves that same
+manifest and proposes the transfer. The laboratory examiner opens a sealed
+commitment with the delivered file and either accepts custody or commits a
+coded rejection. Each step is a custody event that both organizations endorse.
+
+The repository holds two releases of the contract and client:
+
+| Release | Source | Channel | Ordering | Contract |
+| --- | --- | --- | --- | --- |
+| Pre-audit | git tag `pre-audit` | `custody-before` | 1 Raft node | v1.0 |
+| Post-audit | working tree | `custody-post` | 4 SmartBFT nodes (f = 1) | v2.0 |
+
+Both channels run on the same local network. The first ordering node serves
+both the Raft channel and the SmartBFT channel, so one start-up brings up both
+releases side by side and the evaluation compares them on the same hardware.
+
+## What the audit changed
+
+| ID | Finding in the pre-audit release | Post-audit control |
+| --- | --- | --- |
+| F01 | Checklist bytes were never checked against the evidence | Manifest passed as transient data and validated on chain against the record and the signed steps; the digest is computed on chain |
+| P07 | Checklist JSON could be read two ways | Strict decoding: no duplicate keys, no unknown fields, no trailing data, 64 KiB limit |
+| F04 | Acquisition time could be in the future | Rejected if later than the proposal timestamp |
+| P01 | A failed hash check left no ledger record | `RejectTransfer` commits a coded reason and the hash the lab computed; `CancelTransfer` lets the lead withdraw |
+| P05 | The lab could copy the digest from the ledger (oracle problem) | Only `SHA-256(seal:digest)` and `SHA-256(seal)` are on chain until acceptance; the seal travels with the file |
+| P06 | Any channel member could read any case | Reads limited to the case's parties; the lab joins when a transfer is proposed |
+| P02 | Endorsement policy inherited from the channel default | Explicit `AND('Org1MSP.peer','Org2MSP.peer')` plus a key-level policy on every case record and event |
+| P03 | Roles came from certificate common names | Roles come from the Fabric CA attribute `custody.role` in the enrollment certificate and must match the issuing organization |
+| P04 | One Raft ordering node: a single point of failure | Four SmartBFT nodes; the service keeps ordering with one node down or misbehaving |
+| F06 | Plaintext chaincode service | Mutual TLS between each peer and its own organization's chaincode service |
+| F02, F03 | Lost transaction IDs; non-resumable set-up | Kept from the earlier fix: `status` reconciles by transaction ID and set-up resumes |
+
+[audit/disposition.md](audit/disposition.md) gives each finding's verification
+evidence. `results/security.json` holds the same attacks run against both
+releases.
 
 ## Local setup
 
-Use Docker Desktop in Linux-container mode on Windows, Python 3.11+, Go 1.26.7+
-and an amd64 host. The two local peers and orderer use Fabric 3.1.5. Setup uses a
-pinned copy of the official Fabric samples. All peer and orderer ports are
-published on loopback. The container network and test credentials are for this
-project's synthetic case.
+Requirements: Docker Desktop with Linux containers, Python 3.11+ with PyYAML
+and `cryptography`, Go 1.26+, and an amd64 host. All ports are bound to
+loopback. Every credential is a local test value for the synthetic case.
 
-Run from this directory:
+    python scripts/network.py up                       # peers, first orderer
+    python scripts/network.py orderers                 # orderer2-4 for SmartBFT
+    python scripts/network.py ca                       # Fabric CA, enroll staff with custody.role
+    python scripts/network.py channel --channel custody-before --consensus raft
+    python scripts/network.py deploy  --channel custody-before --version 1.0 --ref pre-audit
+    python scripts/network.py channel --channel custody-post --consensus bft
+    python scripts/network.py deploy  --channel custody-post --version 2.0
 
-    python scripts/network.py up
-    python scripts/network.py channel --channel demo-before
-    python scripts/network.py deploy --channel demo-before --version 1.0 --ref pre-audit
-    python scripts/replay.py --channel demo-before --profile before --runs 5 --output results/demo-before.json
-    python scripts/network.py channel --channel demo-after
-    python scripts/network.py deploy --channel demo-after --version 1.1 --ref post-audit
-    python scripts/replay.py --channel demo-after --profile after --runs 5 --output results/demo-after.json
+`ca` runs each organization's Fabric CA on the root already in its MSP, then
+registers and enrolls five identities:
 
-Use a fresh channel name when repeating the full deployment. For another batch
-on an existing channel, use a new range of evidence IDs, for example
-`--start 101`. The replay records transaction IDs, commit block numbers,
-latencies, expected rejection outcomes, and the custody history seen by both
-organizations. The replay retries transient read-only failures. If a write has
-an unknown outcome, consult the transaction status before submitting it again.
+| Identity | Organization | custody.role | Purpose |
+| --- | --- | --- | --- |
+| responder | Org1 | responder | Registers, signs steps, finalizes |
+| lead | Org1 | response-lead | Approves, proposes, cancels |
+| examiner | Org2 | lab-examiner | Accepts or rejects |
+| unassigned | Org1 | none | Must be refused |
+| impostor | Org2 | responder | Company role from the lab CA; must be refused |
+
+Each key store sits in its own directory under `.fabric/identities`. The CA
+runs from the `hyperledger/fabric-ca` image when available, otherwise from the
+release binaries in `.fabric/tools/fabric-ca/bin`.
+
+## Evaluation
+
+Run these one at a time, since the timings share one host:
+
+    python scripts/replay.py --channel custody-before --profile pre  --runs 10 --output results/pre-audit.json
+    python scripts/replay.py --channel custody-post   --profile post --runs 10 --start 301 --output results/post-audit.json
+    python scripts/security.py      # attack matrix, both releases  -> results/security.json
+    python scripts/performance.py   # concurrency sweep 1/4/8/16    -> results/performance.json
+    python scripts/faults.py        # peer and orderer failures     -> results/faults.json
+
+The contract unit tests need neither Docker nor a network:
+
+    cd chaincode && go test ./...
+
+The replay records transaction IDs, blocks, per-phase latency (endorse, order,
+commit wait), expected refusals, and the history each organization sees.
+Sequential latency is dominated by the 2 s batch window on both channels, so
+`performance.py` runs concurrent handoffs to measure throughput and block
+filling.
+
+## Client
+
+`bin/custody-tool` (built from `client/`) wraps the Fabric Gateway API:
+
+    custody-tool -role responder register ID CASE DEVICE IMAGE ACQUIRED SEAL_OUT
+    custody-tool -role responder sign-step ID STEP RESULT
+    custody-tool -role responder manifest ID NOTES MANIFEST_OUT
+    custody-tool -role responder finalize ID MANIFEST
+    custody-tool -role response-lead approve ID MANIFEST
+    custody-tool -role response-lead propose ID
+    custody-tool -role lab-examiner accept ID IMAGE SEAL
+    custody-tool -role lab-examiner reject ID IMAGE SEAL REASON
+    custody-tool -role response-lead cancel ID
+    custody-tool read ID | history ID | status TXID
+
+`register` writes a random 32-byte seal to `SEAL_OUT` before submitting. The
+seal leaves the company with the image and is never written to the ledger
+before acceptance. Add `-legacy` to drive the pre-audit release.
 
 ## Browser demo
 
-From the repository directory, run:
-
     python scripts/web_demo.py
 
-Open [the local demo](http://127.0.0.1:8765) in a browser. Recorded evidence is
-available as soon as the demo loads. With Docker Desktop and the two Fabric
-channels running, select **Run live comparison** to commit a fresh synthetic
-case on both releases and view its event history.
+Open http://127.0.0.1:8765. Recorded results load at once. With the network
+running, **Run live comparison** commits a fresh case on both channels.
 
-The app defaults to the presentation computer's channels, `custody-before`
-and `custody-after-eval`. With the fresh channels created above, use:
+## Limits
 
-    python scripts/web_demo.py --before-channel demo-before --after-channel demo-after
-
-Keep the terminal open while presenting. The app listens on the local machine
-and uses the same Fabric client as the command-line replay.
-
-## Design
-
-- Company peer (Org1), independent laboratory peer (Org2), and a local single
-  Raft orderer. The sample channel requires endorsement by both organizations.
-- Separate X.509 enrollments identify the company responder, the company
-  response lead, and the lab examiner. The contract applies role and workflow
-  checks in addition to organization-level endorsement.
-- The file and detailed checklist stay off-chain. The contract stores a coded
-  evidence ID, file digest, signed acquisition step entries, checklist digest,
-  current custody state, and custody events.
-- Synthetic fixture acquisition demonstrates the custody workflow. The
-  acquisition procedure itself is reviewed by the response lead.
-
-The investigating authority remains an optional later recipient in the course
-design. The prototype implements the company-to-lab scenario. Its ordering
-service and test credentials are intentionally limited to classroom deployment.
-
-## Audit and evaluation
-
-- [Independent review reports](audit/independent-reviews.md)
-- [Finding disposition and verification](audit/disposition.md)
-- [Measured pre-audit run](results/pre-audit.json)
-- [Measured post-audit run](results/post-audit.json)
-
-In the audited release, the client checks that the versioned checklist
-manifest matches the recorded evidence, image digest, and signed steps. The
-responder finalizes the document hash and the lead approves those exact
-bytes. The client's status command reconciles a committed transaction by ID.
-The post-audit chaincode is demonstrated on a separate channel so that the
-baseline chain and its transaction history remain available for comparison.
+- Confidentiality: the image and detailed notes stay off chain. Case records
+  are hidden from non-parties at the contract level, but every peer on the
+  channel still stores the blocks. A production system would use private data
+  collections or a channel per case.
+- Time: acquisition and step times are client assertions bounded by the
+  proposal timestamp. Ledger order comes from the block sequence.
+- Oracle: the seal proves the lab held a file matching the registered digest
+  when it signed. It cannot prove how the image was acquired, or that the
+  physical media is genuine.
+- Key custody: the roles have separate key stores, but they share one
+  classroom host. Production needs HSMs or smart cards held by each person.
+- Scale: one peer per organization and four orderers on one machine. The
+  SmartBFT fault-tolerance figures describe node crashes, not a geographically
+  distributed deployment.

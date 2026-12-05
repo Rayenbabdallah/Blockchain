@@ -169,7 +169,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--before-channel", type=channel_name, default="custody-before")
-    parser.add_argument("--after-channel", type=channel_name, default="custody-after-eval")
+    parser.add_argument("--after-channel", type=channel_name, default="custody-post")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")

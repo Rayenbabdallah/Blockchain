@@ -85,17 +85,19 @@
 
     <section id="evaluation" class="section" aria-labelledby="evaluation-title">
       <div class="section-heading">
-        <div><h2 id="evaluation-title">Audit evaluation</h2><p>Recorded results from five handoffs per release and 40 comparable timed writes per release.</p></div>
+        <div><h2 id="evaluation-title">Audit evaluation</h2><p>Recorded results from ten handoffs per release and 80 comparable timed writes per release.</p></div>
       </div>
       <div class="evaluation-grid">
         <div class="table-panel" id="metrics"></div>
         <aside class="audit-panel">
-          <h3>Checklist binding</h3>
-          <p>The responder finalizes the checklist digest. The lead approves that same digest before the handoff.</p>
-          <ul class="reviewers" aria-label="Independent audit models">
-            <li>gpt-6.2-astra</li>
-            <li>gpt-6.2-sol</li>
-            <li>gpt-6.1-terra</li>
+          <h3>Post-audit controls</h3>
+          <ul class="reviewers" aria-label="Post-audit controls">
+            <li>Checklist validated by every endorsing peer</li>
+            <li>Roles from Fabric CA certificate attributes</li>
+            <li>Image digest sealed until the lab verifies</li>
+            <li>Failed verification committed as an event</li>
+            <li>Both organizations endorse every key</li>
+            <li>Four-node SmartBFT ordering</li>
           </ul>
         </aside>
       </div>
