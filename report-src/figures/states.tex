@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[state] (col) at (0,0) {collecting};
+  \node[state] (rev) at (4.5,0) {awaiting-review};
+  \node[state] (app) at (9.0,0) {approved};
+  \node[state] (pen) at (13.0,0) {pending};
+  \node[state,fill=Teal,text=white] (acc) at (17.0,0) {accepted};
+  \node[bad] (rej) at (13.0,-2.6) {rejected};
+  \draw[connector] (-2.2,0) -- node[small,above] {Register} (col);
+  \draw[connector] (col) to[loop above,looseness=5] node[small,above] {SignChecklistStep $\times4$} (col);
+  \draw[connector] (col) -- node[small,above] {Finalize} node[small,below] {responder} (rev);
+  \draw[connector] (rev) -- node[small,above] {Approve} node[small,below] {lead, same bytes} (app);
+  \draw[connector] (app) -- node[small,above] {Propose} node[small,below] {lead} (pen);
+  \draw[connector] (pen) -- node[small,above] {Accept} node[small,below] {seal + digest} (acc);
+  \draw[connector,draw=Red] (pen) -- node[small,right,text=Red] {Reject (committed)} (rej);
+  \draw[connector] (rej.west) -| node[small,pos=.25,below] {Propose a fresh copy} (app.south);
+  \draw[connector,draw=Muted,dashed] (pen.north) to[out=135,in=45] node[small,above] {Cancel (lead)} (app.north);
+  \node[small,anchor=west,text width=58mm] at (-2.2,-2.5) {Every transition is a committed custody event. Custody changes only when \textbf{Accept} commits as VALID.};
+\end{tikzpicture}
+\end{document}

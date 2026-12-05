@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\name/\fill in {0/Lab examiner client/white,3.6/Company peer/BlueLight,7.2/Lab peer/TealLight,10.8/SmartBFT orderers/GoldLight}
+    {\node[box,fill=\fill,minimum width=30mm] at (\x,0) {\textbf{\name}};
+     \draw[Rule,line width=.8pt] (\x,-.45) -- (\x,-7.4);}
+  \draw[connector] (0,-1.1) -- node[small,above] {1. proposal: AcceptTransfer(id, digest, seal)} (3.6,-1.1);
+  \draw[connector] (0,-1.5) -- (7.2,-1.5);
+  \node[box,fill=BlueLight,text width=28mm,font=\scriptsize] at (3.6,-2.55) {2. execute contract\\role, state, seal, commitment\\sign read/write set};
+  \node[box,fill=TealLight,text width=28mm,font=\scriptsize] at (7.2,-2.55) {2. execute contract\\independently\\sign read/write set};
+  \draw[connector] (3.6,-3.45) -- node[small,above] {endorsement} (0,-3.45);
+  \draw[connector] (7.2,-3.75) -- (0,-3.75);
+  \draw[connector] (0,-4.45) -- node[small,above,pos=.75] {3. transaction with both endorsements} (10.8,-4.45);
+  \node[box,fill=GoldLight,text width=30mm,font=\scriptsize] at (10.8,-5.3) {4. order into a block\\quorum of 3 of 4 nodes};
+  \draw[connector] (10.8,-6.05) -- (3.6,-6.05);
+  \draw[connector] (10.8,-6.05) -- (7.2,-6.05);
+  \node[small] at (7.6,-5.8) {block};
+  \node[box,text width=62mm,font=\scriptsize] at (5.4,-6.95) {5. each peer validates: AND(Org1, Org2) and the key-level policy, MVCC versions, then commits and updates world state};
+\end{tikzpicture}
+\end{document}

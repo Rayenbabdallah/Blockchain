@@ -1,0 +1,339 @@
+\graphicspath{{report-src/figures/}{evidence-custody/results/charts/}}
+\setbeamercolor{red panel}{fg=Ink,bg=RedLight}
+\begin{document}
+
+\section{01 / Design}
+{
+\setbeamercolor{background canvas}{bg=Navy}
+\begin{frame}[plain,c]
+  \color{white}
+  \custodymark{4.4mm}{NavyPanel}\hspace{2mm}%
+  {\color{Mint}\footnotesize\bfseries BLOCKCHAIN COURSE PROJECT \quad\textbar\quad DELIVERABLE 3}\par
+  \vspace{4mm}
+  {\fontsize{24}{28}\selectfont\bfseries Digital Evidence Chain of Custody\par}
+  \vspace{3mm}
+  {\color{Mint} Design, smart contract, pre-audit and post-audit evaluation on Hyperledger Fabric\par}
+  \vspace{9mm}
+  \begin{tabularx}{\textwidth}{@{}YYYY@{}}
+    {\Large\bfseries @@ATTACKS_PRE@@ \(\to\) @@ATTACKS_POST@@} & {\Large\bfseries @@MED_PRE_SHORT@@ \(\to\) @@MED_POST@@} &
+    {\Large\bfseries 1 \(\to\) 4} & {\Large\bfseries 0 \(\to\) @@REJ_POST@@}\\[1mm]
+    {\small\color{Mint} attacks resisted, of @@ATTACKS@@} & {\small\color{Mint} median commit, unchanged} &
+    {\small\color{Mint} ordering nodes (Raft \(\to\) SmartBFT)} & {\small\color{Mint} failed verifications on record}\\
+  \end{tabularx}
+  \vspace{9mm}
+  \begin{tikzpicture}\draw[white,opacity=.30] (0,0) -- (14.37,0);\end{tikzpicture}
+  \begin{tabularx}{\textwidth}{@{}YYY@{}}
+    {\small\bfseries\color{Mint} Med Yassine Jemli} & {\small\bfseries\color{Mint} Mouldi Bziou} & {\small\bfseries\color{Mint} Rayen Ben Abdallah}\\
+    {\small Problem, design, platform} & {\small Smart contract and network} & {\small Audit and evaluation}\\
+  \end{tabularx}
+\end{frame}
+}
+
+\begin{frame}[t]{Who held the evidence, and is it unchanged?}
+  \intro{After an incident, the company images the disk and sends a copy to a forensic laboratory. Months later a court
+    asks for the chain of custody. Today each party keeps its own paper trail, and each can edit it.}
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[diagbox,fill=BlueLight,minimum width=4.1cm,minimum height=15mm] (company) at (2.1,0) {\textbf{Affected company}\\Collects and reviews};
+    \node[diagbox,fill=TealLight,minimum width=4.1cm,minimum height=15mm] (lab) at (7.2,0) {\textbf{Forensic laboratory}\\Verifies and examines};
+    \node[diagbox,fill=white,minimum width=4.1cm,minimum height=15mm] (law) at (12.3,0) {\textbf{Investigating authority}\\Later recipient (design)};
+    \draw[connector] (company) -- (lab);
+    \draw[connector,dashed] (lab) -- (law);
+  \end{tikzpicture}
+  \end{center}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.32\textwidth}\panel{soft panel}{Provenance}{Origin, procedure and every transfer, signed by named people.}\end{column}
+    \begin{column}{.32\textwidth}\panel{soft panel}{Integrity}{The laboratory proves it holds the same bytes the company registered.}\end{column}
+    \begin{column}{.32\textwidth}\panel{soft panel}{Finality}{Custody moves only when acceptance commits; refusals are final too.}\end{column}
+  \end{columns}
+  \takeaway{Why blockchain}{Two parties write shared state, neither trusts the other's database, and no intermediary is trusted by both.}
+  \note{Presenter 1. Use the Wuest-Gervais questions: multiple writers, no trusted third party, mutual distrust.}
+\end{frame}
+
+\begin{frame}[t]{Participants, assets, blockchain type}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.53\textwidth}
+      \eyebrow{Participants and roles}
+      \footnotesize
+      \begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+        \textbf{Responder} (company) & Register, sign 4 steps, finalize checklist\\
+        \textbf{Response lead} (company) & Approve the same bytes, propose, cancel\\
+        \textbf{Lab examiner} (laboratory) & Open the seal, accept or reject\\
+        \textbf{Peer operators} (both) & Endorse every write; cannot write alone\\\bottomrule
+      \end{tabularx}
+      \par\smallskip{\scriptsize\color{Muted} Role = \cmd{custody.role} attribute in the CA-issued certificate.}
+      \par\medskip
+      \eyebrow{Assets}
+      \begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+        \textbf{Evidence record} & commitment, custodian, parties, status\\
+        \textbf{Custody event} & append-only, one per transaction\\
+        \textbf{Checklist manifest} & validated on chain, digest stored\\
+        \textbf{Disk image} & off chain\\\bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{.43\textwidth}
+      \panel{red panel}{Public \(\times\)}{Case metadata visible to all; anonymous handlers; fees per step.}\par\smallskip
+      \panel{gold panel}{Private (one owner) \(\times\)}{The laboratory and the court must trust the company's database.}\par\smallskip
+      \panel{teal panel}{Federated \(\checkmark\)}{Each member runs a peer and a CA; both must endorse; BFT ordering.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Framework study: why Hyperledger Fabric}
+  \intro{Weighted scores (1 to 5), our judgement from documentation and course material.}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}Ycccccc@{}}\toprule
+    \textbf{Criterion (weight)} & \textbf{Fabric} & \textbf{Besu QBFT} & \textbf{Corda} & \textbf{Hedera} & \textbf{Ethereum}\\\midrule
+    Permissioning and identity (25\%) & 5 & 4 & 5 & 3 & 1\\
+    Confidentiality (20\%) & 4 & 3 & 5 & 2 & 1\\
+    Finality and BFT consensus (20\%) & 5 & 5 & 4 & 5 & 3\\
+    Cost per transaction (15\%) & 5 & 5 & 4 & 3 & 1\\
+    Contract language and tooling (10\%) & 4 & 4 & 3 & 3 & 5\\
+    Maturity and team skills (10\%) & 4 & 4 & 2 & 3 & 4\\\midrule
+    \textbf{Weighted score} & \textbf{\color{Teal}4.60} & \textbf{4.15} & \textbf{4.15} & \textbf{3.20} & \textbf{2.10}\\\bottomrule
+  \end{tabularx}
+  \takeaway{Decision}{Built-in identity (MSP, CA), endorsement policies that say \emph{both organizations must agree}, no gas, and a BFT orderer in Fabric 3.}
+  \note{Presenter 1 hands over. Besu with QBFT is the honest runner-up: same finality, EVM tooling.}
+\end{frame}
+
+\section{02 / Smart contract and network}
+\begin{frame}[t]{Post-audit architecture}
+  \begin{center}\includegraphics[height=.66\textheight]{architecture.pdf}\end{center}
+  \captionline{Both releases run side by side on one network: \cmd{custody-before} (Raft, contract v1.0) and \cmd{custody-post} (SmartBFT, v2.0).}
+  \note{Presenter 2. Each org: its own CA, peer and chaincode service over mutual TLS. Four orderers, f = 1.}
+\end{frame}
+
+\begin{frame}[t]{Smart contract: one handoff as a state machine}
+  \begin{center}\includegraphics[width=\textwidth]{states.pdf}\end{center}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+    \cmd{FinalizeChecklist} & manifest sent as transient data, parsed strictly, matched to the record and signed steps; digest computed on chain\\
+    \cmd{ApproveChecklist} & a different person approves the same bytes\\
+    \cmd{AcceptTransfer} & \(\mathrm{SHA256}(seal{:}digest)\) must equal the registered commitment\\
+    \cmd{RejectTransfer} & commits a coded reason and the digest the lab computed\\
+    every write & record and event in one transaction, key-level policy: company \emph{and} laboratory\\\bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}[t]{Consensus: execute, order, validate}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.60\textwidth}
+      \includegraphics[width=\linewidth]{flow.pdf}
+    \end{column}
+    \begin{column}{.37\textwidth}
+      \panel{gold panel}{Pre-audit: Raft, 1 node}{Crash fault tolerant (2f+1). One node: any crash stops the network, and its operator can censor.}\par\smallskip
+      \panel{teal panel}{Post-audit: SmartBFT, 4 nodes}{Byzantine fault tolerant (3f+1, f = 1). Blocks need a quorum of 3 signatures.}\par\smallskip
+      {\scriptsize\color{Muted} Both channels: 2 s maximum batch wait, so latency is comparable.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Blind verification: the lab must hold the file}
+  \begin{center}\includegraphics[width=\textwidth]{seal.pdf}\end{center}
+  \takeaway{Oracle problem}{Before the audit the digest was public, so the lab could copy it and accept without the file. Now only the commitment is on chain until acceptance.}
+\end{frame}
+
+\begin{frame}[t]{Live demo}
+  \intro{Docker Desktop running, from the \cmd{evidence-custody} folder:}
+  \begin{beamercolorbox}[wd=\textwidth,sep=1ex]{terminal panel}
+    \footnotesize\cmd{python scripts/web_demo.py}\quad then open \texttt{127.0.0.1:8765}
+  \end{beamercolorbox}
+  \medskip
+  \begin{enumerate}
+    \item \textbf{Run live comparison}: a fresh case on \cmd{custody-before} and \cmd{custody-post}.
+    \item Post-audit: the first copy fails, \cmd{transfer-rejected} is committed, a fresh copy is accepted.
+    \item \textbf{Ledger history}: both organizations read the same events and transaction IDs.
+  \end{enumerate}
+  \takeaway{Fallback}{The recorded replay results load without a live network.}
+  \note{Presenter 2 hands over to Presenter 3.}
+\end{frame}
+
+\section{03 / Audit}
+\begin{frame}[t]{Audit method (course audit lab)}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.46\textwidth}
+      \eyebrow{Five steps}
+      \begin{enumerate}
+        \item Use the system honestly; write the \textbf{invariants}
+        \item \textbf{Automated scan}
+        \item \textbf{Manual review} with a checklist
+        \item \textbf{Prove it}: attack the live network
+        \item \textbf{Fix and report}; re-run the attack
+      \end{enumerate}
+      \captionline{Pre-audit = git tag \cmd{pre-audit}. Three AI-assisted source reviews plus our own review.}
+    \end{column}
+    \begin{column}{.50\textwidth}
+      \eyebrow{Invariants}
+      \footnotesize
+      \begin{enumerate}
+        \item Only the right role, from the right organization, acts
+        \item No write without both organizations
+        \item The approved checklist is the signed one, for this evidence
+        \item Custody moves only if the lab holds the file
+        \item Every outcome, failures included, is recorded
+        \item Only case parties read a case
+        \item Ordering survives one faulty node
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Automated scan}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lYY@{}}\toprule
+    & \textbf{Pre-audit} & \textbf{Post-audit}\\\midrule
+    Contract size & @@SCAN_LINES_PRE@@ lines & @@SCAN_LINES_POST@@ lines\\
+    \cmd{go vet}, race detector & pass & pass\\
+    Unit tests & none & @@SCAN_TESTS_POST@@ tests, @@SCAN_COV_POST@@\% coverage\\
+    Pattern hits & @@SCAN_HITS_PRE@@ & @@SCAN_HITS_POST@@\\\bottomrule
+  \end{tabularx}
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.485\textwidth}\panel{red panel}{Pre-audit hits: real}{ID1 roles from certificate names, ID2 no attribute check, EP1 no key-level policy, RD1 no read check, JS1 lenient JSON.}\end{column}
+    \begin{column}{.485\textwidth}\panel{teal panel}{Post-audit hits: false positives}{ND5 TLS files read in \cmd{main()}, not in a transaction; ID1 name used for display only; JS1 decodes the contract's own records.}\end{column}
+  \end{columns}
+  \takeaway{Lesson from the lab}{A scanner reads code shapes. It cannot know the custody rules, so every hit needs a human verdict.}
+\end{frame}
+
+\begin{frame}[t]{Findings}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}llYY@{}}\toprule
+    \textbf{ID} & \textbf{Sev.} & \textbf{What was wrong (pre-audit)} & \textbf{Post-audit fix}\\\midrule
+    F01 & High & Checklist digest taken on trust & Manifest validated on chain; same bytes approved\\
+    P05 & High & Digest public: accept without the file & Sealed commitment\\
+    P01 & High & Failed verification leaves no record & \cmd{RejectTransfer}, \cmd{CancelTransfer}\\
+    P02 & High & Policy inherited from channel MAJORITY & \cmd{AND(Org1,Org2)} + key-level policy\\
+    P04 & High & One Raft orderer & Four SmartBFT nodes\\
+    P03 & Med. & Role from certificate common name & CA attribute \cmd{custody.role}, bound to issuer\\
+    P06 & Med. & Every member reads every case & Case-party read check\\
+    P07 & Med. & Duplicate JSON keys accepted & Strict decoder, 64 KiB cap\\
+    F06 & Med. & Plaintext chaincode transport & Mutual TLS per organization\\
+    F04 & Low & Future acquisition time & Bounded by proposal time\\
+    F02, F03 & Med. & Lost transaction IDs; non-resumable set-up & \cmd{status} by ID; resumable set-up\\\bottomrule
+  \end{tabularx}
+\end{frame}
+
+\begin{frame}[t]{Prove it: the same attacks on both channels}
+  \scriptsize\renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\textwidth}{@{}lYll@{}}\toprule
+    \textbf{ID} & \textbf{Attack} & \textbf{Pre-audit} & \textbf{Post-audit}\\\midrule
+@@ATTACK_ROWS@@
+    \bottomrule
+  \end{tabularx}
+  \takeaway{@@ATTACKS_PRE@@ of @@ATTACKS@@ \(\to\) @@ATTACKS_POST@@ of @@ATTACKS@@}{P02 and P03 resisted only by luck of membership and naming: they break silently when the consortium grows.}
+\end{frame}
+
+\begin{frame}[t,fragile]{Finding P05 in the lab's format}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.42\textwidth}
+      \footnotesize
+      \textbf{Title}\quad Acceptance without the file\par
+      \textbf{Severity}\quad High\par
+      \textbf{Location}\quad \cmd{AcceptTransfer}\par\smallskip
+      \textbf{What is wrong}\quad The image digest was stored in clear. The examiner could read it and submit it back.\par\smallskip
+      \textbf{Impact}\quad The ledger certifies a verification that never happened.\par\smallskip
+      \textbf{Proof}\quad @@P05_PRE@@\par\smallskip
+      \textbf{After the fix}\quad @@P05_POST@@
+    \end{column}
+    \begin{column}{.55\textwidth}
+      \begin{beamercolorbox}[wd=\linewidth,sep=1ex]{terminal panel}
+\scriptsize\begin{verbatim}
+ // pre-audit: the digest is public on the ledger
+ if record.ImageHash != hash {
+     return fmt.Errorf("received image hash differs ...")
+ }
+
+ // post-audit: only the commitment is public
+ if err := openSeal(record, seal); err != nil {
+     return err  // SHA-256(seal) must match
+ }
+ if commitment(seal, hash) != record.ImageCommitment {
+     return fmt.Errorf("... record the failed
+         verification with RejectTransfer")
+ }
+ record.ImageHash, record.Seal = hash, seal
+\end{verbatim}
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{04 / Evaluation}
+\begin{frame}[t]{KPIs and set-up}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule
+    \textbf{Category} & \textbf{KPI} & \textbf{Target}\\\midrule
+    Functional & handoffs completed, expected refusals, identical history at both peers & 100\%\\
+    Security & audit attacks resisted on the live network & all, post-audit\\
+    Performance & commit latency by phase; throughput and block fill under load & \(<\) 3 s per step\\
+    Resilience & commits with a peer or orderer stopped; recovery time & survive 1 orderer fault\\
+    Storage & world-state bytes per case; block bytes per transaction & report\\
+    Business & transactions and time per handoff; failures on record & every failure recorded\\\bottomrule
+  \end{tabularx}
+  \captionline{One laptop, Docker, Fabric 3.1.5. Both channels share the peers, so differences come from the contract and the orderer. Runs are sequential.}
+\end{frame}
+
+\begin{frame}[t]{Functional results: ten cases per release}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}Ycc@{}}\toprule
+    & \textbf{Pre-audit} & \textbf{Post-audit}\\\midrule
+    Handoffs completed & @@F_HAND_PRE@@ & @@F_HAND_POST@@\\
+    Shared refusals (incomplete checklist, wrong role, hash mismatch) & @@F_REF_PRE@@ & @@F_REF_POST@@\\
+    Post-audit control refusals (10 per case) & n/a & @@F_AUDIT_POST@@\\
+    Failed verifications committed to the ledger & @@F_REJ_PRE@@ & @@F_REJ_POST@@\\
+    Committed transactions & @@F_TX_PRE@@ & @@F_TX_POST@@\\
+    Histories identical at both organizations & @@F_HIST_PRE@@ & @@F_HIST_POST@@\\\bottomrule
+  \end{tabularx}
+  \takeaway{Business effect}{Every post-audit case starts with a damaged copy. The refusal is now a permanent event; before, it vanished.}
+\end{frame}
+
+\begin{frame}[t]{Performance under load}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.56\textwidth}
+      \includegraphics[width=\linewidth]{latency-phases.pdf}
+      \captionline{Median commit, sequential replay: @@MED_PRE@@ pre-audit, @@MED_POST@@ post-audit (p95 @@P95_PRE@@ / @@P95_POST@@).}
+    \end{column}
+    \begin{column}{.42\textwidth}
+      \includegraphics[width=\linewidth]{throughput.pdf}
+      \captionline{Up to 8 handoffs every block waits for the 2\,s timer. At @@C_MAX@@, blocks fill (10 tx) and consensus is the limit: @@TPS_PRE@@ (Raft) vs @@TPS_POST@@ (SmartBFT) tx/s.}
+    \end{column}
+  \end{columns}
+  \takeaway{Trade-off}{BFT costs about @@LOSS@@\% of peak throughput; a laboratory needs a few handoffs per hour.}
+  \note{Endorsement is milliseconds; the rest is waiting for the 2 s batch window. One laptop: relative cost, not production capacity.}
+\end{frame}
+
+\begin{frame}[t]{Resilience: stopping peers and orderers}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}Yll@{}}\toprule
+    \textbf{Fault} & \textbf{Pre-audit (Raft, 1)} & \textbf{Post-audit (SmartBFT, 4)}\\\midrule
+@@FAULT_ROWS@@
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Trade-off}{No write without the laboratory is intended: integrity over availability. The ordering service is where the releases differ.}
+\end{frame}
+
+\begin{frame}[t]{Limits and conclusion}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.485\textwidth}
+      \eyebrow{Limits}
+      \footnotesize
+      \begin{itemize}
+        \item Peers still store all blocks: production needs private data collections or a channel per case
+        \item The seal proves the lab held the file, not how it was acquired
+        \item Times are client claims bounded by the proposal timestamp
+        \item One host; keys on one machine; crash faults, not real Byzantine nodes
+        \item Audit was AI-assisted and done by the team
+      \end{itemize}
+    \end{column}
+    \begin{column}{.485\textwidth}
+      \eyebrow{Conclusion}
+      \footnotesize
+      The pre-audit release worked but trusted too much: certificate names, client digests, a public hash, the channel default and a single orderer.\par\medskip
+      The post-audit release enforces each of these on chain or in the network, resisted @@ATTACKS_POST@@ of @@ATTACKS@@ attacks, and commits at the same speed at the load a laboratory sees.
+      \par\medskip
+      \panel{teal panel}{Code and evidence}{\cmd{evidence-custody/} and \cmd{results/*.json} in the submitted archive.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

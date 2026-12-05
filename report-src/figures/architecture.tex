@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[BlueLight,rounded corners=2mm] (0,0.9) rectangle (5.6,7.4);
+  \fill[TealLight,rounded corners=2mm] (10.4,0.9) rectangle (16,7.4);
+  \node[anchor=west,font=\small\bfseries,text=Navy] at (.25,7.05) {Org1MSP \textbar\ Affected company};
+  \node[anchor=west,font=\small\bfseries,text=Teal] at (10.65,7.05) {Org2MSP \textbar\ Forensic laboratory};
+  \node[box,text width=48mm] (c1) at (2.8,6.05) {\textbf{Responder} \quad \textbf{Response lead}\\[-.3mm]{\scriptsize separate key stores, Go gateway client}};
+  \node[box,text width=48mm] (c2) at (13.2,6.05) {\textbf{Lab examiner}\\[-.3mm]{\scriptsize own key store, Go gateway client}};
+  \node[box,fill=GoldLight,text width=22mm] (ca1) at (1.45,4.45) {\textbf{Fabric CA}\\{\scriptsize custody.role}};
+  \node[box,fill=GoldLight,text width=22mm] (ca2) at (14.55,4.45) {\textbf{Fabric CA}\\{\scriptsize custody.role}};
+  \node[box,text width=22mm] (p1) at (4.15,4.45) {\textbf{Peer}\\{\scriptsize gateway, ledger}};
+  \node[box,text width=22mm] (p2) at (11.85,4.45) {\textbf{Peer}\\{\scriptsize gateway, ledger}};
+  \node[box,fill=white,text width=40mm] (cc1) at (2.8,2.05) {\textbf{CustodyContract}\\{\scriptsize chaincode service, mutual TLS}};
+  \node[box,fill=white,text width=40mm] (cc2) at (13.2,2.05) {\textbf{CustodyContract}\\{\scriptsize chaincode service, mutual TLS}};
+  \draw[connector] (c1.south) ++(1.35,0) -- (p1.north);
+  \draw[connector] (c2.south) ++(-1.35,0) -- (p2.north);
+  \draw[connector,draw=Gold,dashed] (ca1.north) -- ++(0,.9) node[small,pos=.55,left=1pt] {enroll};
+  \draw[connector,draw=Gold,dashed] (ca2.north) -- ++(0,.9) node[small,pos=.55,right=1pt] {enroll};
+  \draw[exchange] (p1.south) -- (p1.south |- cc1.north);
+  \draw[exchange] (p2.south) -- (p2.south |- cc2.north);
+  \node[small,text=Teal] at (8,6.35) {Channel \texttt{custody-post}};
+  \node[small,text=Teal] at (8,5.95) {endorsement: AND(Org1.peer, Org2.peer)};
+  \node[small,text=Teal] at (8,5.6) {+ key-level policy per case};
+  \draw[exchange] (p1.east) -- node[small,above] {gossip, endorsement} (p2.west);
+  % ordering service
+  \fill[Navy,rounded corners=2mm] (5.55,-1.75) rectangle (10.45,2.85);
+  \node[font=\small\bfseries,text=white] at (8,2.45) {SmartBFT ordering service};
+  \node[font=\scriptsize,text=Mint] at (8,2.05) {4 nodes \textbar\ tolerates 1 faulty node};
+  \foreach \i/\x/\y in {1/6.85/1.1,2/9.15/1.1,3/6.85/-.6,4/9.15/-.6}
+    \node[rounded corners=1mm,draw=Mint,fill=NavyPanel,text=white,font=\scriptsize,minimum width=18mm,minimum height=8mm] (o\i) at (\x,\y) {orderer\ifnum\i>1 \i\fi};
+  \draw[Mint,line width=.5pt] (o1) -- (o2) -- (o4) -- (o3) -- (o1) -- (o4);
+  \draw[Mint,line width=.5pt] (o2) -- (o3);
+  \draw[exchange] (p1.south east) to[out=-60,in=180] node[small,pos=.35,below left=-1pt] {blocks} (5.55,0.25);
+  \draw[exchange] (p2.south west) to[out=-120,in=0] node[small,pos=.35,below right=-1pt] {blocks} (10.45,0.25);
+  \node[small,anchor=north,text width=150mm] at (8,0.55) {};
+\end{tikzpicture}
+\end{document}

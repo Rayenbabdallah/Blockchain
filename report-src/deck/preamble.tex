@@ -1,0 +1,107 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.96]{helvet}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{Navy}{HTML}{14283D}
+\definecolor{NavyPanel}{HTML}{203951}
+\definecolor{Ink}{HTML}{203246}
+\definecolor{Muted}{HTML}{526476}
+\definecolor{Teal}{HTML}{096E68}
+\definecolor{TealLight}{HTML}{DDF1EE}
+\definecolor{Mint}{HTML}{8BE0D2}
+\definecolor{Gold}{HTML}{D79B48}
+\definecolor{GoldLight}{HTML}{FCF0DB}
+\definecolor{Paper}{HTML}{F8FAFC}
+\definecolor{Rule}{HTML}{CFD8E2}
+\definecolor{BlueLight}{HTML}{EAF0F7}
+
+\setbeamercolor{background canvas}{bg=Paper}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{frametitle}{fg=Navy,bg=Paper}
+\setbeamercolor{page footer}{fg=Muted,bg=Paper}
+\setbeamercolor{soft panel}{fg=Ink,bg=BlueLight}
+\setbeamercolor{teal panel}{fg=Ink,bg=TealLight}
+\setbeamercolor{gold panel}{fg=Ink,bg=GoldLight}
+\setbeamercolor{terminal panel}{fg=white,bg=Navy}
+\setbeamercolor{itemize item}{fg=Teal}
+\setbeamercolor{enumerate item}{fg=Teal}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.27ex}{\tiny$\blacksquare$}}
+\setbeameroption{hide notes}
+
+\title{Digital Evidence Chain of Custody}
+\subtitle{Blockchain course project \textbar\ Deliverable 3}
+\author{Med Yassine Jemli, Mouldi Bziou, Rayen Ben Abdallah}
+\hypersetup{pdftitle={Digital Evidence Chain of Custody - Audit Presentation},
+  pdfauthor={Med Yassine Jemli, Mouldi Bziou, Rayen Ben Abdallah},
+  pdfsubject={Fabric architecture, evidence handoff demo, and three-model audit}}
+
+% The vector project mark is drawn in this source so the deck is self-contained.
+\newcommand{\custodymark}[2]{%
+  \begin{tikzpicture}[x=#1,y=#1,baseline=(current bounding box.center)]
+    \fill[#2,rounded corners=.95mm] (0,0) rectangle (2,2);
+    \draw[white,line cap=round,line join=round]
+      (.39,1.45) -- (1,1.69) -- (1.61,1.45) -- (1.61,1.00)
+      .. controls (1.61,.64) and (1.35,.42) .. (1,.28)
+      .. controls (.65,.42) and (.39,.64) .. (.39,1.00) -- cycle;
+    \draw[Mint,line cap=round,line join=round]
+      (.68,1.02) -- (.90,.79) -- (1.33,1.25);
+  \end{tikzpicture}%
+}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=9mm,dp=3.8mm,leftskip=8mm,rightskip=8mm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.0mm,dp=2.6mm,leftskip=8mm,rightskip=8mm]{page footer}
+    \scriptsize\custodymark{1.45mm}{Navy}\hspace{1.5mm}%
+    \insertshorttitle\hfill\insertsectionhead\hspace{3mm}%
+    {\bfseries\color{Teal}\insertframenumber/\inserttotalframenumber}%
+  \end{beamercolorbox}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\eyebrow}[1]{{\footnotesize\bfseries\color{Teal}\MakeUppercase{#1}}\par}
+\newcommand{\intro}[1]{{\small\color{Muted}#1}\par\medskip}
+\newcommand{\captionline}[1]{\par\smallskip{\scriptsize\color{Muted}#1}\par}
+\newcommand{\takeaway}[2]{%
+  \medskip
+  \begin{beamercolorbox}[wd=\textwidth,sep=1.25ex]{teal panel}
+    \small\textbf{\color{Teal}#1}\quad #2
+  \end{beamercolorbox}%
+}
+\newcommand{\cmd}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\panel}[3]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.12ex]{#1}
+    \parbox[t]{\dimexpr\linewidth-2.24ex\relax}{%
+      \raggedright\small\textbf{#2}\par\smallskip#3
+    }%
+  \end{beamercolorbox}%
+}
+\tikzset{
+  connector/.style={-{Stealth[length=2.5mm]},draw=Teal,line width=.75pt},
+  exchange/.style={<->,>=Stealth,draw=Teal,line width=.74pt},
+  diagbox/.style={rounded corners=1.4mm,draw=Rule,fill=white,
+    align=center,inner sep=2.5mm,font=\small},
+  diaglabel/.style={font=\scriptsize,text=Muted,align=center},
+  actor/.style={rounded corners=1.2mm,draw=Rule,fill=white,align=center,
+    minimum height=8mm,font=\small,inner sep=1.2mm},
+  state/.style={rounded corners=1.2mm,draw=Rule,fill=white,align=center,
+    minimum height=14mm,minimum width=25mm,inner sep=1.4mm,font=\small}
+}
+

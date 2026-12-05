@@ -1,0 +1,27 @@
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds}
+\definecolor{Navy}{HTML}{14283D}
+\definecolor{NavyPanel}{HTML}{203951}
+\definecolor{Ink}{HTML}{203246}
+\definecolor{Muted}{HTML}{526476}
+\definecolor{Teal}{HTML}{096E68}
+\definecolor{TealLight}{HTML}{DDF1EE}
+\definecolor{Mint}{HTML}{8BE0D2}
+\definecolor{Gold}{HTML}{D79B48}
+\definecolor{GoldLight}{HTML}{FCF0DB}
+\definecolor{Rule}{HTML}{CFD8E2}
+\definecolor{BlueLight}{HTML}{EAF0F7}
+\definecolor{Red}{HTML}{B4443C}
+\definecolor{RedLight}{HTML}{F8E3E1}
+\tikzset{
+  connector/.style={-{Stealth[length=2.4mm]},draw=Teal,line width=.75pt},
+  exchange/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},draw=Teal,line width=.7pt},
+  box/.style={rounded corners=1.3mm,draw=Rule,fill=white,align=center,inner sep=1.6mm,font=\small,text=Ink},
+  small/.style={font=\scriptsize,text=Muted,align=center},
+  state/.style={rounded corners=1.3mm,draw=Teal,fill=TealLight,align=center,minimum height=9mm,minimum width=24mm,font=\small\bfseries,text=Navy},
+  bad/.style={rounded corners=1.3mm,draw=Red,fill=RedLight,align=center,minimum height=9mm,minimum width=24mm,font=\small\bfseries,text=Red},
+}

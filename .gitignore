@@ -1,0 +1,10 @@
+/course/
+__pycache__/
+~$*
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb

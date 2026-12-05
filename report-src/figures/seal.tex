@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[BlueLight,rounded corners=2mm] (0,0) rectangle (4.6,3.6);
+  \fill[TealLight,rounded corners=2mm] (10.4,0) rectangle (15,3.6);
+  \node[font=\small\bfseries,text=Navy] at (2.3,3.25) {Company};
+  \node[font=\small\bfseries,text=Teal] at (12.7,3.25) {Laboratory};
+  \node[box,text width=38mm,font=\scriptsize] at (2.3,2.2) {$h=\mathrm{SHA256}(\text{image})$\\random 256-bit seal $s$};
+  \node[box,text width=38mm,font=\scriptsize] at (2.3,.85) {registers $c=\mathrm{SHA256}(s\,{:}\,h)$\\and $\mathrm{SHA256}(s)$ only};
+  \node[box,fill=Navy,text=white,text width=40mm,font=\scriptsize] (ledger) at (7.5,1.5) {\textbf{Shared ledger}\\before acceptance: $c$ and $\mathrm{SHA256}(s)$\\the digest $h$ is not readable};
+  \draw[connector] (4.6,.85) -- (ledger.west |- 0,.85);
+  \draw[connector,draw=Gold,dashed] (4.6,2.6) -- node[small,above] {image copy + seal $s$ (off-chain)} (10.4,2.6);
+  \node[box,text width=38mm,font=\scriptsize] at (12.7,1.75) {computes $h'$ from the received file};
+  \node[box,text width=38mm,font=\scriptsize] (acc) at (12.7,.65) {AcceptTransfer$(h', s)$\\contract checks $\mathrm{SHA256}(s{:}h')=c$};
+  \draw[connector] (acc.west) -- (ledger.east |- acc.west);
+\end{tikzpicture}
+\end{document}
